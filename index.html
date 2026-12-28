@@ -10,9 +10,7 @@
 <meta property="og:description" content="تنبيه الجرعات بخط كبير وصوت واضح، وتنبيه تجديد قبل ما الدوا يخلص، ومتابعة من العيلة بموافقة صريحة.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23B4472A'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23FBF2E5' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/Almarai-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/BalooBhaijaan2-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
+
 <style>
   :root{
     --paper:#FDFCFB;
@@ -393,6 +391,7 @@
   @keyframes pressOut{to{transform:scale(24);opacity:0}}
   @media (prefers-reduced-motion:reduce){.press::after{animation:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Balo+Bhaijaan+2:wght@700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="wrap">
@@ -608,7 +607,7 @@
         <section id="interest" class="signup">
           <h2>تحب تعرف أول ما يجهز؟</h2>
           <p class="sub">سيب إيميلك، وهنكلّمك أول ما النسخة الأولى تبقى جاهزة. مش هنبعتلك حاجة تانية، ومش هنشارك إيميلك مع حد.</p>
-          <form name="interest" id="interest-form" method="POST" action="https://duaai-app.netlify.app/.netlify/functions/submit">
+          <form name="interest" id="interest-form" method="POST" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" data-fallback="https://duaai-app.netlify.app/.netlify/functions/submit">
             <p hidden><label>متكتبش هنا: <input name="bot-field"></label></p>
             <label class="field">
               <span>إيميلك</span>
@@ -647,16 +646,22 @@
     btn.disabled = true;
     note.className = 'form-note'; note.textContent = 'بنسجّل…';
     var body = new URLSearchParams(new FormData(form)).toString();
-    fetch(form.getAttribute('action'), {
-      method:'POST',
-      headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:body
-    })
-      .then(function(r){
+    var primary  = form.getAttribute('action');
+    var fallback = form.getAttribute('data-fallback') || '';
+    function send(url){
+      return fetch(url, {
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:body
+      }).then(function(r){
         return r.json().catch(function(){ return {ok:false}; }).then(function(j){
           if(!r.ok || !j || !j.ok) throw new Error('failed');
+          return true;
         });
-      })
+      });
+    }
+    send(primary)
+      .catch(function(){ return fallback ? send(fallback) : Promise.reject(new Error('none')); })
       .then(function(){
         note.className='form-note ok';
         note.textContent='وصلنا إيميلك. هنكلّمك أول ما النسخة الأولى تبقى جاهزة.';

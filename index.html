@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوائي — اطمن على دوا بابا وماما</title>
+<meta name="description" content="دوائي بيرتّب جرعات الدوا لبابا وماما، وبيفكّرهم بخط كبير وصوت واضح، وبيطمّنك إنت من بعيد — بموافقتهم.">
+<meta name="theme-color" content="#FBF2E5">
+<meta property="og:title" content="دوائي — اطمن على دوا بابا وماما">
+<meta property="og:description" content="تنبيه الجرعات بخط كبير وصوت واضح، وتنبيه تجديد قبل ما الدوا يخلص، ومتابعة من العيلة بموافقة صريحة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23B4472A'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23FBF2E5' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Baloo+Bhaijaan+2:wght@700&display=swap">
+<style>
+  :root{
+    --paper:#FBF2E5;
+    --card:#FFFCF6;
+    --ink:#33241B;
+    --muted:#6F5847;
+    --clay:#B4472A;
+    --clay-deep:#8E3520;
+    --clay-soft:#EBCFBE;
+    --olive:#5C6B45;
+    --olive-deep:#46543A;
+    --line:#EAD8C2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:'Almarai',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;position:relative;
+  }
+  /* خلفية: نقطة خفيفة + هالة ناعمة فوق */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
+    background-image:radial-gradient(circle at 1px 1px,rgba(120,84,58,.10) 1px,transparent 0);
+    background-size:28px 28px;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;height:88px}
+  .brand{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:23px;color:var(--clay-deep);line-height:1;display:flex;align-items:center;gap:8px}
+  .brand i{width:8px;height:8px;border-radius:50%;background:var(--olive);display:block;margin-top:5px}
+  .nav{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--muted)}
+  .nav a:hover{color:var(--clay)}
+  .top-cta{
+    border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--clay-deep);
+    font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:999px;white-space:nowrap;
+  }
+  .top-cta:hover{border-color:var(--clay-soft)}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:34px 0 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.72);border:1px solid var(--clay-soft);
+    color:var(--clay-deep);font-size:12.5px;font-weight:700;
+    padding:7px 15px;border-radius:999px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay);display:block}
+
+  .art{position:relative;display:grid;justify-items:center;padding:26px 0 0;isolation:isolate}
+  .art::before{
+    content:"";position:absolute;z-index:0;
+    width:min(100%,720px);height:clamp(170px,19vw,280px);
+    top:clamp(215px,22vw,330px);left:50%;transform:translateX(-50%);
+    border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(198,118,74,.24) 0%,rgba(198,118,74,.09) 40%,rgba(198,118,74,0) 68%);
+    pointer-events:none;
+  }
+  .dose-card{
+    position:relative;z-index:2;width:min(330px,84vw);
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    padding:20px 20px 16px;text-align:center;
+    box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 34px 60px -40px rgba(120,70,40,.75);
+  }
+  .dose-kicker{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+  .dose-time{font-family:'Almarai',sans-serif;font-weight:700;font-size:46px;line-height:1.05;color:var(--ink)}
+  .dose-time span{font-size:19px;color:var(--muted);margin-inline-start:7px;font-weight:700}
+  .dose-med{margin-top:8px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .dose-med b{color:var(--ink);font-weight:700}
+  .dose-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    height:46px;margin-top:14px;border-radius:14px;
+    background:var(--olive);color:#F7F4E9;font-size:14.5px;font-weight:700;
+    box-shadow:0 4px 0 var(--olive-deep),0 14px 20px -16px rgba(71,84,58,.9);
+  }
+  .dose-btn svg{width:16px;height:16px}
+  .dose-foot{margin-top:10px;font-size:11px;line-height:1.6;color:var(--muted)}
+  .dose-renew{
+    margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+    font-size:11px;line-height:1.6;color:#9A5F45;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .dose-renew::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--clay);flex:none}
+
+  /* الكلمة البطلة */
+  .word{
+    position:relative;z-index:1;
+    font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;
+    font-size:clamp(104px,24vw,300px);line-height:1;letter-spacing:-.01em;
+    color:var(--clay-deep);
+    margin-top:clamp(8px,1.2vw,16px);
+    padding:0 .06em .30em;
+    user-select:none;
+  }
+
+  .promise{
+    font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;
+    font-size:clamp(25px,3.1vw,40px);line-height:1.45;color:var(--ink);
+    margin:clamp(2px,0.6vw,10px) auto 0;max-width:22em;text-wrap:balance;
+  }
+  .promise em{font-style:normal;color:var(--clay)}
+  .lede{
+    font-size:16.5px;line-height:2;color:var(--muted);
+    max-width:36em;margin:16px auto 0;text-wrap:pretty;
+  }
+  .lede b{color:var(--ink);font-weight:700}
+  .hero .cta-row{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+  /* الزرار + لمعة */
+  .btn{
+    position:relative;overflow:hidden;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--clay);color:#FFF8F1;font-family:'Almarai',sans-serif;font-weight:700;font-size:16.5px;
+    height:58px;padding:0 34px;border-radius:999px;border:0;cursor:pointer;
+    box-shadow:0 16px 28px -18px rgba(142,53,32,.95),inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn:hover{background:#A63F25}
+  .btn svg{width:17px;height:17px}
+  .btn::before{
+    content:"";position:absolute;top:0;bottom:0;width:46%;
+    background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));
+    transform:translateX(-160%) skewX(-12deg);
+    animation:sheen 1.15s ease-in-out 1.6s infinite;
+    animation-delay:1.6s;
+  }
+  @keyframes sheen{
+    0%{transform:translateX(-160%) skewX(-12deg)}
+    55%,100%{transform:translateX(260%) skewX(-12deg)}
+  }
+  .micro{font-size:13px;font-weight:500;color:#6B5544;line-height:1.8;text-wrap:pretty}
+
+  /* ---------- بطاقات المميزات ---------- */
+  .cards{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+    padding:clamp(56px,7vw,96px) 0 0;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:26px 24px 28px;
+    box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 24px 40px -44px rgba(120,70,40,.9);
+  }
+  .icon{
+    width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+    background:rgba(180,71,42,.10);color:var(--clay-deep);
+  }
+  .card:nth-child(2) .icon{background:rgba(92,107,69,.13);color:var(--olive)}
+  .icon svg{width:22px;height:22px}
+  .card h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;font-weight:700;line-height:1.45;margin-bottom:6px}
+  .card p{font-size:14px;line-height:1.9;color:var(--muted)}
+
+  /* ---------- أقسام ---------- */
+  section{position:relative}
+  .band{padding:clamp(56px,7vw,96px) 0 0;text-align:center}
+  .kicker{
+    font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--clay);
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;
+  }
+  .kicker::before,.kicker::after{content:"";height:1px;width:34px;background:var(--line);display:block}
+  h2.sec{
+    font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;
+    font-size:clamp(24px,2.7vw,34px);line-height:1.45;text-wrap:balance;
+    max-width:20em;margin:0 auto;
+  }
+
+  /* الخطوات */
+  .steps{
+    list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(24px,4vw,60px);margin:clamp(44px,5vw,68px) auto 0;max-width:1000px;
+  }
+  .step{text-align:center}
+  .step .num{
+    width:38px;height:38px;margin:0 auto 16px;border-radius:50%;
+    display:grid;place-items:center;font-size:15px;font-weight:700;
+    background:rgba(92,107,69,.12);color:var(--olive-deep);
+  }
+  .step h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;font-weight:700;line-height:1.45;margin-bottom:8px}
+  .step p{font-size:14px;line-height:1.95;color:var(--muted);max-width:24em;margin:0 auto}
+
+  /* الخصوصية */
+  .privacy{max-width:660px;margin:0 auto}
+  .privacy p.body{font-size:16px;line-height:2.1;color:var(--muted);margin-top:18px;text-align:center;text-wrap:balance;max-width:560px;margin-inline:auto}
+  .ticks{list-style:none;margin:28px auto 0;display:grid;gap:12px;max-width:440px;text-align:right}
+  .ticks li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.85}
+  .ticks svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--olive)}
+  .consent{
+    max-width:400px;margin:clamp(38px,4.5vw,56px) auto 0;
+    background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 22px 20px;
+    text-align:right;box-shadow:0 30px 50px -44px rgba(120,70,40,.9);
+  }
+  .consent-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .avatar{
+    width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--clay-soft);color:var(--clay-deep);font-weight:700;font-size:14px;
+  }
+  .consent-top b{font-size:13.5px;font-weight:700;display:block;line-height:1.5}
+  .consent-top i{font-style:normal;font-size:11.5px;color:var(--muted);display:block}
+  .consent p{font-size:13px;line-height:1.85;color:var(--muted);margin-bottom:16px}
+  .consent .row{display:flex;gap:9px}
+  .consent .yes{flex:1;height:44px;border-radius:13px;background:var(--olive);color:#F7F4E9;display:grid;place-items:center;font-size:14px;font-weight:700;box-shadow:0 3px 0 var(--olive-deep)}
+  .consent .no{flex:1;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;font-size:14px;font-weight:700}
+  .consent .hint{margin:12px 0 0;font-size:11px;color:var(--muted);text-align:center}
+
+  /* الأسئلة */
+  .faq{max-width:740px;margin:clamp(44px,5vw,64px) auto 0;display:grid;gap:10px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    font-size:15.5px;font-weight:700;line-height:1.7;padding:19px 0;text-align:right;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+";flex:none;width:25px;height:25px;border-radius:50%;
+    background:rgba(180,71,42,.10);color:var(--clay-deep);
+    display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;
+  }
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{font-size:14px;line-height:2;color:var(--muted);padding:0 0 20px;text-align:right}
+
+  /* التسجيل */
+  .signup-wrap{padding:clamp(58px,7.2vw,100px) 0 clamp(46px,5.6vw,74px)}
+  .signup{
+    background:var(--clay-deep);color:#FBEDE4;border-radius:28px;
+    padding:clamp(34px,4.4vw,58px) clamp(24px,4vw,48px);
+    text-align:center;max-width:720px;margin:0 auto;
+  }
+  .signup h2{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:clamp(23px,2.6vw,31px);line-height:1.45;text-wrap:balance}
+  .signup .sub{font-size:14.5px;line-height:1.95;color:rgba(251,237,228,.82);max-width:34em;margin:14px auto 0;text-wrap:pretty}
+  form{display:grid;gap:12px;margin-top:26px;text-align:right;max-width:400px;margin-inline:auto}
+  .field{display:grid;gap:7px}
+  .field span{font-size:13px;font-weight:700;color:rgba(251,237,228,.9)}
+  .field input{
+    height:52px;border-radius:13px;border:1px solid rgba(251,237,228,.28);
+    background:#FFFCF6;color:var(--ink);font-family:'Almarai',sans-serif;font-size:16px;
+    padding:0 16px;text-align:left;
+  }
+  .field input::placeholder{color:#A08D7C}
+  .field input:focus-visible,.role label:focus-within,.faq summary:focus-visible,.btn:focus-visible,.top-cta:focus-visible,.dose-btn:focus-visible{
+    outline:2px solid #F3C9AE;outline-offset:2px;
+  }
+  .role{border:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+  .role legend{font-size:13px;font-weight:700;color:rgba(251,237,228,.9);padding:0 0 7px}
+  .role legend i{font-style:normal;font-weight:400;color:rgba(251,237,228,.6)}
+  .role label{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    border:1px solid rgba(251,237,228,.28);border-radius:999px;padding:8px 14px;
+    font-size:13.5px;color:#FBEDE4;
+  }
+  .role label:has(input:checked){background:#FBEDE4;color:var(--clay-deep);border-color:#FBEDE4;font-weight:700}
+  .role input{accent-color:var(--clay-deep);width:14px;height:14px}
+  .signup .btn{background:#FBEDE4;color:var(--clay-deep);width:100%;height:54px;margin-top:4px;box-shadow:0 14px 24px -18px rgba(0,0,0,.85)}
+  .signup .btn:hover{background:#fff}
+  .signup .btn::before{background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0))}
+  .form-note{font-size:13px;line-height:1.8;color:rgba(251,237,228,.85);min-height:1.3em;text-align:center}
+  .form-note.ok{color:#E8EBD9;font-weight:700}
+  .form-note.err{color:#FFD9C9}
+
+  /* الفوتر */
+  footer{border-top:1px solid var(--line);padding:26px 0 44px}
+  footer p{font-size:12.5px;color:var(--muted)}
+  .foot-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .disclaimer{line-height:1.85;max-width:52em;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  footer .sig{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--clay-deep)}
+  footer .sig::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay);display:block}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn::before{animation:none;opacity:0}
+  }
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px}
+    .top{height:74px}
+    .nav{display:none}
+    .brand{font-size:21px}
+    .hero{padding-top:22px}
+    .art{padding-top:20px}
+    .art::before{top:150px;height:170px}
+    .word{font-size:clamp(108px,31vw,170px);margin-top:10px;padding-bottom:.30em}
+    .promise{font-size:clamp(23px,6.2vw,30px);margin-top:4px}
+    .lede{font-size:15px;line-height:1.95}
+    .btn{width:100%;max-width:340px}
+    .cards{grid-template-columns:1fr;gap:12px;padding-top:56px}
+    .card{padding:22px 20px 24px;border-radius:20px}
+    .band{padding-top:50px}
+    .steps{grid-template-columns:1fr;gap:34px;margin-top:38px}
+    .step p{max-width:26em}
+    .ticks{text-align:right}
+    .faq summary{font-size:14.5px;padding:17px 0}
+    .signup-wrap{padding:50px 0 40px}
+    footer{padding:22px 0 34px}
+    .foot-row{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+
+  /* ---------- v10: ترتيب زتونة ---------- */
+  .hero-cta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .btn2{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 30px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.72);color:var(--clay-deep);font-family:'Almarai',sans-serif;font-weight:700;font-size:15px;transition:border-color .2s,background .2s}
+  .btn2:hover{border-color:var(--clay-soft);background:#fff}
+  .note{font-size:12.5px;line-height:1.9;color:#7A6453;max-width:46em;margin:16px auto 0;text-align:center;text-wrap:pretty}
+  .ex{max-width:740px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 28px 28px;text-align:right;box-shadow:0 18px 40px -30px rgba(120,84,58,.45)}
+  .ex-head{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px}
+  .ex-dot{width:8px;height:8px;border-radius:50%;background:var(--clay);flex:none}
+  .ex-list{list-style:none;display:grid;gap:18px;margin-top:18px}
+  .ex-list li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start}
+  .ex-t{font-size:12.5px;font-weight:700;color:var(--clay);background:rgba(180,71,42,.09);border-radius:999px;padding:5px 10px;text-align:center;margin-top:1px;white-space:nowrap}
+  .ex-list b{display:block;font-size:15px;margin-bottom:4px}
+  .ex-list p{font-size:13.5px;line-height:1.9;color:var(--muted)}
+  .shots{display:grid;gap:24px;max-width:1040px;margin:38px auto 0}
+  .shot{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px}
+  .shot-k{font-size:12px;font-weight:700;color:var(--clay)}
+  .shot h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:22px;font-weight:700;line-height:1.45;margin:8px 0 8px}
+  .shot p{font-size:14px;line-height:1.95;color:var(--muted);max-width:28em}
+  .mock{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 30px -24px rgba(120,84,58,.5);max-width:330px;margin-inline:auto;width:100%}
+  .shot .mock-k{font-size:11px;color:var(--muted);text-align:center}
+  .shot .mock-time{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:46px;font-weight:700;color:var(--ink);text-align:center;line-height:1.1;margin-top:4px}
+  .mock-time span{font-size:.55em;margin-right:4px}
+  .shot .mock-med{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 14px}
+  .shot .mock-btn{display:grid;place-items:center;height:46px;border-radius:14px;background:var(--olive);color:#F7F4E9;font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--olive-deep)}
+  .shot .mock-line{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line);margin-top:14px}
+  .shot .consent{margin:0;max-width:330px;width:100%}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1000px;margin:38px auto 0}
+  .nums div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center}
+  .nums b{display:block;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:46px;font-weight:700;color:var(--clay);line-height:1}
+  .nums span{display:block;font-size:13px;line-height:1.85;color:var(--muted);margin-top:8px}
+  .wa{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 30px;max-width:740px;margin:0 auto;text-align:right}
+  .wa h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;font-weight:700;margin-bottom:4px}
+  .wa p{font-size:13.5px;color:var(--muted);line-height:1.9}
+  .wa-btn{flex:none;display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#25D366;color:#0B2E16;font-weight:700;font-size:14px}
+  @media (max-width:820px){
+    .hero-cta{flex-direction:column;gap:12px;margin-top:26px}
+    .btn2{width:100%;max-width:340px}
+    .shot{grid-template-columns:1fr;gap:22px;padding:24px 20px}
+    .shot p{max-width:none}
+    .nums{grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+    .nums b{font-size:38px}
+    .ex{padding:20px 18px 22px;border-radius:22px}
+    .ex-list li{grid-template-columns:88px 1fr;gap:11px}
+    .wa{flex-direction:column;text-align:center;padding:24px 20px}
+    .wa-btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#"><i></i>دوائي</a>
+      <nav class="nav">
+        <a href="#example">مثال</a>
+        <a href="#how">إزاي بيشتغل</a>
+        <a href="#screens">الشاشات</a>
+        <a href="#privacy">الخصوصية</a>
+      </nav>
+      <a class="top-cta" href="#interest">سجّل اهتمامك</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">تنظيم أدوية الوالدين، بهدوء</p>
+
+        <div class="art">
+          <div class="dose-card">
+            <p class="dose-kicker">جرعة الضغط · النهاردة</p>
+            <p class="dose-time">٣:٠٠<span>م</span></p>
+            <p class="dose-med"><b>كونكور ٥ مجم</b> — قرص واحد بعد الغدا</p>
+            <span class="dose-btn">
+              خدت الدوا
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <p class="dose-foot">لو الجرعة فاتت، مريم هتعرف بعد نص ساعة — وإنت مرتاح.</p>
+            <p class="dose-renew">أتورفاستاتين · باقي ٦ أيام — جدّده في وقته.</p>
+          </div>
+          <h1 class="word">          <h1 class="word">دوائي</h1>
+        </div>
+
+        <p class="promise">اطمن على دوا <em>بابا وماما</em>، وإنت في مكانك.</p>
+        <p class="lede">دوائي بيذكّرهم بالجرعة بخط كبير وصوت واضح، وبيقولك إنت أول ما جرعة تفوت أو الدوا يقرب يخلص. كله <b>بموافقتهم</b>، ومن غير ما حد يحس إنه تحت المراقبة.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#interest">سجّل اهتمامك <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+          <a class="btn2" href="#example">شوف مثال</a>
+        </div>
+        <p class="micro">مجاني دلوقتي: مفيش كارت ومفيش اشتراك في النسخة الأولى.</p>
+      </section>
+
+      <section id="example" class="band">
+        <p class="kicker">01</p>
+        <h2 class="sec">مثال: جرعة فاتت، وإنت في مكان تاني</h2>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-dot"></span><p>النهاردة · ميعاد جرعة الضغط</p></div>
+          <ol class="ex-list">
+            <li>
+              <span class="ex-t">٣:٠٠ م</span>
+              <div><b>التنبيه وصل على تليفون بابا</b><p>بخط كبير وصوت واضح: «كونكور ٥ مجم — قرص واحد بعد الغدا». وتحته زرار واحد بس: «خدت الدوا».</p></div>
+            </li>
+            <li>
+              <span class="ex-t">٣:٣٠ م</span>
+              <div><b>لسه ما داسش، فمريم وصلها إشعار</b><p>رسالة واحدة: «جرعة الضغط ما اتسجلتش النهاردة». مفيش مكالمات، ومفيش «خدت الدوا؟» كل شوية.</p></div>
+            </li>
+            <li>
+              <span class="ex-t">٣:٣٢ م</span>
+              <div><b>بابا داس «خدت الدوا»</b><p>الإشعار عند مريم اتقفل، والجرعة اتسجلت. خلص، من غير ما حد يزعّج حد.</p></div>
+            </li>
+          </ol>
+        </div>
+        <p class="note">ده سيناريو من النسخة اللي بنبنيها — مش من مستخدمين حقيقيين، ومفيش فيه أرقام متخترعة.</p>
+      </section>
+
+      <section id="how" class="band">
+        <p class="kicker">02</p>
+        <h2 class="sec">إزاي بيشتغل؟ تلات خطوات وبس</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="num">١</span>
+            <h3>سجّل الدوا</h3>
+            <p>تكتب اسم الدوا والجرعة والمواعيد مرة واحدة، زي ما هي مكتوبة في الروشتة. لو نسيت حاجة، الدكتور أو الصيدلي يظبّطها معاك.</p>
+          </li>
+          <li class="step">
+            <span class="num">٢</span>
+            <h3>بابا أو ماما يوافق</h3>
+            <p>بيوصله طلب على تليفونه: «مريم عايزة تطمن على جرعاتك». يقبل أو يرفض براحته، ويقدر يوقفها في أي وقت.</p>
+          </li>
+          <li class="step">
+            <span class="num">٣</span>
+            <h3>إنت مطمن</h3>
+            <p>بتوصلك رسالة لو جرعة فاتت، وقبل ما الدوا يخلص بأيام. من غير مكالمات كل شوية، ومن غير ما تسأل «خدت الدوا؟».</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="screens" class="band">
+        <p class="kicker">03</p>
+        <h2 class="sec">الشاشات: كل حاجة في مكان واحد</h2>
+        <p class="note">دي شاشات النسخة اللي بنبنيها، مرسومة بالكود على الصفحة — مش صور من تطبيق منشور.</p>
+        <div class="shots">
+          <div class="shot">
+            <div class="shot-copy">
+              <span class="shot-k">شاشة الوالد</span>
+              <h3>شاشة واحدة، وزرار واحد</h3>
+              <p>كل دوا في ميعاده، بخط كبير وصوت واضح، وزرار واحد: «خدت الدوا». مفيش قوايم ولا إعدادات قبل ما يعرف جرعته.</p>
+            </div>
+            <div class="mock">
+              <p class="mock-k">جرعة الضغط · النهاردة</p>
+              <p class="mock-time">٣:٠٠<span>م</span></p>
+              <p class="mock-med">كونكور ٥ مجم — قرص واحد بعد الغدا</p>
+              <span class="mock-btn">خدت الدوا</span>
+              <div class="mock-line"><span>لو الجرعة فاتت</span><span>مريم هتعرف بعد نص ساعة</span></div>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-copy">
+              <span class="shot-k">شاشة التجديد</span>
+              <h3>تنبيه التجديد قبل ما يخلص</h3>
+              <p>بنقولك تجدّد الدوا قبل ما يخلص بأيام، مش بعد ما يخلص ونقعد نلف على الصيدلية.</p>
+            </div>
+            <div class="mock">
+              <p class="mock-k">الدوا اللي قرب يخلص</p>
+              <p class="mock-time" style="font-size:34px">باقي ٦ أيام</p>
+              <p class="mock-med">أتورفاستاتين ١٠ مجم</p>
+              <span class="mock-btn">جدّد من صيدليتك</span>
+              <div class="mock-line"><span>آخر تنبيه</span><span>قبلها بيومين كمان</span></div>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-copy">
+              <span class="shot-k">شاشة العيلة</span>
+              <h3>متابعة بموافقة، مش مراقبة</h3>
+              <p>إنت بتشوف اللي فات من غير ما تفتح التطبيق كل شوية، وهو مش حاسس إن حد بيراقبه — لأنه هو اللي وافق.</p>
+            </div>
+          <div class="consent" aria-hidden="true">
+            <div class="consent-top">
+              <span class="avatar">م</span>
+              <span><b>مريم عايزة تطمن على جرعاتك</b><i>بنتك · من نفس العيلة</i></span>
+            </div>
+            <p>لو موافقت، هتشوف بس: خدت الدوا ولا لأ، والدوا اللي قرب يخلص.</p>
+            <div class="row">
+              <span class="yes">موافق</span>
+              <span class="no">مش دلوقتي</span>
+            </div>
+            <p class="hint">ده اللي بيوصله بالظبط — مفيش خطوة مستخبية.</p>
+          </div>
+        </div>
+      </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="numbers" class="band">
+        <p class="kicker">04</p>
+        <h2 class="sec">بالأرقام، وبصراحة</h2>
+        <div class="nums">
+          <div><b>١</b><span>زرار للوالد. مش قوايم ولا إعدادات.</span></div>
+          <div><b>٣</b><span>خطوات لحد ما تبقى مطمن.</span></div>
+          <div><b>٢</b><span>حاجتين بس بتوصل للعيلة: جرعة فاتت، ودوا قرب يخلص.</span></div>
+          <div><b style="font-size:30px;line-height:1.5">مجانًا</b><span>دلوقتي. مفيش اشتراك ولا كارت في النسخة الأولى.</span></div>
+        </div>
+        <p class="note">دي أرقام عن التطبيق نفسه، مش إحصائيات مستخدمين. لسه بنبدأ، وأول ما يبقى عندنا أرقام حقيقية هنكتبها بتاريخها زي ما هي.</p>
+      </section>
+
+      <section id="money" class="band">
+        <p class="kicker">05</p>
+        <h2 class="sec">الفلوس؟ مش دلوقتي.</h2>
+        <p class="body">مفيش اشتراك ومفيش كارت في النسخة الأولى. اللي بيسجل اهتمامه بيعرف أول ما تبقى جاهزة، وبيدخل معانا من الأول.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> النسخة الأولى مجانية بالكامل، ومن غير أي بيانات دفع.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> لو بقى فيه فلوس بعدين، هنقول قبلها بوقت وواضح، ومحدش هيتفاجئ.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> اللي سجّل اهتمامه الأول هيعرف قبل أي حد.</li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="band">
+        <div class="privacy">
+          <p class="kicker">06</p>
+          <h2 class="sec">الخصوصية مش بند في الشروط. هي أساس الفكرة.</h2>
+          <p class="body">بابا أو ماما هو صاحب الحساب، وهو اللي بيوافق على المتابعة. إنت بتشوف اللي محتاج تعرفه عشان تطمن، وبس. ومفيش أي حاجة بتتشارك مع أي حد تاني. وكل ده تقدر تتأكد منه بنفسك من شاشة المتابعة، من غير ما تسأل حد.</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> الموافقة بتيجي منه هو، الأول، وقبل أي حاجة.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> يقدر يوقف المتابعة في أي وقت، من غير ما يشرح ولا يتكلم مع حد.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> بياناته بتتشال لو طلب، وبتتشال لوحده لو الحساب اتقفل.</li>
+          </ul>
+          <div class="consent-wrap">          <div class="consent" aria-hidden="true">
+            <div class="consent-top">
+              <span class="avatar">م</span>
+              <span><b>مريم عايزة تطمن على جرعاتك</b><i>بنتك · من نفس العيلة</i></span>
+            </div>
+            <p>لو موافقت، هتشوف بس: خدت الدوا ولا لأ، والدوا اللي قرب يخلص.</p>
+            <div class="row">
+              <span class="yes">موافق</span>
+              <span class="no">مش دلوقتي</span>
+            </div>
+            <p class="hint">ده اللي بيوصله بالظبط — مفيش خطوة مستخبية.</p>
+          </div>
+        </div>
+      </section></div>
+        </div>
+      </section>
+
+      <section id="faq" class="band">
+        <p class="kicker">07</p>
+        <h2 class="sec">أسئلة بتتكرر</h2>
+        <div class="faq">
+          <details>
+            <summary>بابا مش بيعرف يستخدم الموبايل. هيعرف يتعامل مع دوائي؟</summary>
+            <p>ده بالظبط اللي بنشتغل عليه. التنبيه بييجي بخط كبير وصوت واضح، وتحته زرار واحد: «خدت الدوا». مفيش قوايم ولا إعدادات. وإنت اللي بتظبط الجدول من عندك، فمش محتاج يعمل حاجة غير إنه يدوس على زرار.</p>
+          </details>
+          <details>
+            <summary>وأنا بعيد عنهم، هعرف إيه بالظبط؟</summary>
+            <p>بتعرف حاجتين بس، وهما اللي يهموك: جرعة فاتت من غير ما تتسجل، والدوا اللي قرب يخلص ومحتاج تجديد. مفيش تفاصيل تانية، ومفيش قراءة في خصوصيته.</p>
+          </details>
+          <details>
+            <summary>مين بيشوف بيانات بابا؟</summary>
+            <p>هو، وإنت — بس لما هو يوافق. البيانات مش بتتباع ولا بتتشارك مع أي شركة، ومش بتظهر لأي حد تاني من العيلة من غير موافقته. ولو طلب يمسحها، بتتمسح.</p>
+          </details>
+          <details>
+            <summary>التطبيق بيبعت الدوا البيت؟</summary>
+            <p>لأ. دوائي مش صيدلية، ومش بيبيع ولا بيوصّل أدوية. هو بيرتّب الجرعات ويفكّرك، وإنت بتجيب الدوا من صيدليتك زي ما إنت متعود. وكمان مش بيغيّر دوا ولا جرعة من نفسه — أي تغيير بيتظبط مع الدكتور.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="signup-wrap">
+        <section id="interest" class="signup">
+          <h2>تحب تعرف أول ما يجهز؟</h2>
+          <p class="sub">سيب إيميلك، وهنكلّمك أول ما النسخة الأولى تبقى جاهزة. مش هنبعتلك حاجة تانية، ومش هنشارك إيميلك مع حد.</p>
+          <form name="interest" id="interest-form" method="POST" action="/.netlify/functions/submit">
+            <p hidden><label>متكتبش هنا: <input name="bot-field"></label></p>
+            <label class="field">
+              <span>إيميلك</span>
+              <input type="email" name="email" required dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com">
+            </label>
+            <fieldset class="role">
+              <legend>وإنت مين؟ <i>(اختياري)</i></legend>
+              <label><input type="radio" name="role" value="ابن أو بنت"> أنا ابن / بنت</label>
+              <label><input type="radio" name="role" value="كبير سن"> أنا كبير سن</label>
+            </fieldset>
+            <button class="btn" type="submit">سجّل اهتمامك</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p class="disclaimer">دوائي مش بديل عن استشارة الطبيب أو الصيدلي، ومش بيغيّر أي دوا أو جرعة. أي تغيير في الدوا بيتظبط مع الدكتور المعالج.</p>
+      <div class="foot-row">
+        <p>دوائي — اتعمل في مصر، لكل عيلة بتخاف على بعضها.</p>
+        <p class="sig">البيانات بتتشارك بموافقة صريحة، وبس.</p>
+      </div>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  var form = document.getElementById('interest-form');
+  var note = document.getElementById('form-note');
+  var btn  = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = form.elements.email.value.trim();
+    if(!email || email.indexOf('@') < 1){ note.className='form-note err'; note.textContent='اكتب إيميل صح يا صاحبي.'; return; }
+    btn.disabled = true;
+    note.className = 'form-note'; note.textContent = 'بنسجّل…';
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch('https://duaai-app.netlify.app/.netlify/functions/submit', {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:body
+    })
+      .then(function(r){
+        return r.json().catch(function(){ return {ok:false}; }).then(function(j){
+          if(!r.ok || !j || !j.ok) throw new Error('failed');
+        });
+      })
+      .then(function(){
+        note.className='form-note ok';
+        note.textContent='وصلنا إيميلك. هنكلّمك أول ما النسخة الأولى تبقى جاهزة.';
+        form.reset();
+        btn.disabled = false;
+        btn.textContent = 'تم';
+      })
+      .catch(function(){
+        btn.disabled = false;
+        note.className='form-note err';
+        note.textContent='معلش، الإرسال مظبطش. جرّب تاني بعد شوية.';
+      });
+  });
+})();
+</script>
+</body>
+</html>

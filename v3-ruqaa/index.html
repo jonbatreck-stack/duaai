@@ -170,6 +170,9 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 .with-btn input{flex:1;min-width:0}
 .btn.small{font-size:1rem;padding:6px 14px 9px}
 .btn.off,.btn[disabled]{opacity:.45;pointer-events:none}
+.off-field{display:block;margin:0 0 12px}
+.off-label{display:block;font-weight:600;color:var(--muted);margin-bottom:6px}
+.off-box{display:block;border:2px dashed var(--line);border-radius:14px;background:#f4f7f6;color:var(--muted);padding:18px 14px;text-align:center;font-weight:600}
 .dir{margin-top:40px}
 .dir-lead{color:var(--muted);max-width:70ch;margin:0 0 16px}
 .dir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
@@ -314,7 +317,7 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <span class="badge soon-badge">قريباً — محتاج سيرفر</span>
 <h3>ابحث بصورة العلبة</h3>
 <p>تصوير العلبة أسهل من كتابة الاسم، بس قراءة الصورة محتاجة سيرفر شغّال. الحقل اللي تحت مقفول دلوقتي عن قصد، مش زرار بيدّعي إنه شغال.</p>
-<label class="off-field">صورة العلبة<input type="file" accept="image/*" disabled></label>
+<div class="off-field"><span class="off-label">صورة العلبة</span><span class="off-box">مكان رفع الصورة — مقفول لحد ما السيرفر يشتغل</span></div>
 <button class="btn ghost" type="button" disabled>ارفع الصورة</button>
 <p class="note">لحد ما ده يشتغل، استخدم تاب <b>بالاسم</b> أو <b>بالوصف</b> — الاتنين بيسجلوا طلبك فعلاً.</p>
 </div>

@@ -72,10 +72,10 @@ h3,h4,.btn,.tab,nav a{font-weight:700}
 /* thuluth on the plans headings only (temporary face: Katibeh) — swap the variable when the OFL thuluth file lands */
 @font-face{font-family:'AMoshref-Thuluth';src:url('assets/thuluth.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 :root{--font-thuluth:'AMoshref-Thuluth','Katibeh',serif}
-#plans h2,#plans .card h3{font-family:var(--font-thuluth);font-weight:400;line-height:1.75}
+#plans h2,#plans .card h3{font-family:var(--font-thuluth);font-weight:400;line-height:1.2;padding-top:.15em}
 #plans h2{font-size:clamp(2.9rem,7vw,4.6rem)}
 #plans .card h3{font-size:2.35rem}
-@media(max-width:760px){#plans .card h3{font-size:1.9rem}#plans h2{font-size:clamp(2.4rem,9vw,3.2rem)}}
+@media(max-width:760px){#plans .card h3{font-size:1.9rem}#plans h2{font-size:clamp(2.4rem,9vw,3.2rem)}section{scroll-margin-top:128px}#pillbox{display:none}}
 /* nav wraps on narrow screens instead of scrolling or clipping */
 @media(max-width:760px){
 header{flex-wrap:wrap;row-gap:2px;padding:8px 12px}

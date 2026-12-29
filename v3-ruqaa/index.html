@@ -159,6 +159,30 @@ footer{background:var(--navy);border-top-color:var(--blue2)}
 .note{background:#f2fbf8;border-inline-start-color:var(--blue2)}
 .ok{background:#e4f6f1;color:#0A5F5A}
 input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(--blue)}
+
+/* ---- pharmacies: wider form + directory ---- */
+#pharmacies .split{align-items:start}
+#pharmacies form{gap:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.f2{grid-template-columns:1fr}}
+.hint{font-weight:400;color:var(--muted);font-size:.9rem}
+.with-btn{display:flex;gap:8px;align-items:center}
+.with-btn input{flex:1;min-width:0}
+.btn.small{font-size:1rem;padding:6px 14px 9px}
+.btn.off,.btn[disabled]{opacity:.45;pointer-events:none}
+.dir{margin-top:40px}
+.dir-lead{color:var(--muted);max-width:70ch;margin:0 0 16px}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.dir-card{background:#fff;border:1px solid var(--line);border-top:8px solid var(--blue2);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(8,127,121,.08);position:relative}
+.dir-card.empty{border-top-color:var(--line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dir-card h4{font-family:var(--font-thuluth);font-size:1.5rem;margin:8px 0 10px;color:var(--navy)}
+.dir-row{display:flex;gap:8px;margin:4px 0;font-size:.98rem}
+.dir-row .k{color:var(--muted);min-width:78px}
+.dir-row .v{font-weight:600}
+.dir-actions{display:flex;gap:8px;margin-top:12px}
+.example-badge{background:#fdf3dd;color:#8a6212}
+.empty-text{color:var(--muted);margin:0}
+@media(max-width:760px){.dir-card h4{font-size:1.35rem}}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
@@ -188,20 +212,54 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <img src="assets/p03.webp" alt="بنت بتدي مامتها قرص الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
 
 <section id="pharmacies"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الصيدليات</h2><p class="lead">شبكة صيدليات بتتبني دلوقتي. لو صيدليتك عاوزة تسجل معانا، ده <span class="key">قسم التسجيل الداخلي</span> للصيدليات.</p>
-<div class="split"><form id="pharmacyForm" data-gas="pharmacy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><h3 class="ruqaa">تسجيل صيدلية معانا</h3>
+<div class="split"><form id="pharmacyForm" data-gas="pharmacy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
+<h3 class="ruqaa">تسجيل صيدلية معانا</h3>
+<div class="f2">
 <label>اسم الصيدلية<input required name="pharmacy" autocomplete="organization"></label>
 <label>اسم المسؤول<input required name="owner" autocomplete="name"></label>
 <label>رقم الموبايل<input required name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
 <label>المحافظة<input required name="gov"></label>
-<label>العنوان<input required name="address"></label>
+</div>
+<label>العنوان التفصيلي<input required name="address" placeholder="الشارع، رقم المبنى، علامة مميزة"></label>
+<label>لينك الموقع على الخريطة <span class="hint">(اختياري — الصق لينك جوجل ماب)</span>
+  <span class="with-btn"><input name="map" id="mapInput" inputmode="url" placeholder="https://maps.google.com/..."><button class="btn ghost small" type="button" id="mapOpen" disabled>افتح على الخريطة</button></span>
+</label>
+<div class="f2">
+<label>مواعيد العمل — من<input name="hours_from" inputmode="time" placeholder="9:00 ص"></label>
+<label>إلى<input name="hours_to" inputmode="time" placeholder="11:00 م"></label>
+</div>
+<label>أيام العمل<input name="days" placeholder="مثال: السبت — الخميس"></label>
 <label>رقم الترخيص إن وجد<input name="license"></label>
-<button class="btn" type="submit">سجّل صيدليتي</button><div class="ok" id="pharmacyOk">وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.</div>
-<p class="note">التسجيل ده إبداء اهتمام أثناء البناء، مش تعاقد ولا وعد بطلبات.</p></form>
+<button class="btn" type="submit">سجّل صيدليتي</button>
+<div class="ok" id="pharmacyOk">وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.</div>
+<p class="note">التسجيل ده إبداء اهتمام أثناء البناء، مش تعاقد ولا وعد بطلبات.</p>
+</form>
 <img src="assets/p04.webp" alt="راجل كبير بيقرا علبة الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
 
 <section id="find"><div class="split"><div><h2>العثور على الدواء مجاناً</h2><p class="lead">اكتب اسم الدوا وهنساعدك تدور عليه في الصيدليات المسجلة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
 <p class="status-demo"><span class="dot"></span> متوفر — مثال لشكل الحالة لما البحث يشتغل</p>
 <form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label><button class="btn blue" type="submit">دوّر مجاناً</button><div class="ok" id="findOk"></div></form></div></div></section>
+
+<div class="dir" id="pharmacyDir">
+<h3 class="ruqaa">دليل الصيدليات المشاركة</h3>
+<p class="dir-lead">الدليل لسه بيتشكّل. الكروت اللي تحت <b>مثال توضيحي</b> بشكل الكارت بس — مش صيدليات حقيقية ولا بيانات حقيقية.</p>
+<div class="dir-grid">
+<article class="dir-card example">
+<span class="badge example-badge">مثال توضيحي</span>
+<h4>صيدلية — اسم تجريبي</h4>
+<p class="dir-row"><span class="k">هاتف</span> <span class="v">01xxxxxxxxx</span></p>
+<p class="dir-row"><span class="k">العنوان</span> <span class="v">الشارع — المحافظة</span></p>
+<p class="dir-row"><span class="k">الخريطة</span> <span class="v">لينك الموقع</span></p>
+<p class="dir-row"><span class="k">آخر تحديث</span> <span class="v">—</span></p>
+<span class="dir-actions"><span class="btn ghost small off">اتصال</span><span class="btn ghost small off">الخريطة</span></span>
+</article>
+<article class="dir-card empty">
+<span class="badge blue">لسه بيتشكّل</span>
+<p class="empty-text">أول ما الصيدليات تسجل وتتأكد، هتظهر هنا باسمها وهاتفها ومواعيدها.</p>
+<a class="btn ghost small" href="#pharmacyForm">سجّل صيدليتك</a>
+</article>
+</div>
+</div>
 
 <section id="rare"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الأدوية النادرة</h2><p class="lead">بحث أوسع وتواصل مع صيدليات مشتركة للأدوية صعبة التوفر، ضمن اشتراك البرو في مرحلة جاية. من غير سعر محدد ومن غير وعد بالتوفر.</p>
 <div class="note">لو الدوا ناقص وضروري، اسأل الطبيب أو الصيدلي عن بديل آمن، ودوائي مش بيغيّر دوا ولا جرعة.</div></section>
@@ -231,6 +289,13 @@ if(syrAll.length){
   raf=requestAnimationFrame(tick);};
  if(!reduceM.matches){raf=requestAnimationFrame(tick);}
  addEventListener('scroll',()=>{if(reduceM.matches)return;lastY=scrollY;},{passive:true});
+}
+/* map link: enable the button only when the field holds a link, open it in a new tab */
+const mapIn=document.getElementById('mapInput'),mapBt=document.getElementById('mapOpen');
+if(mapIn&&mapBt){
+ const sync=()=>{const v=mapIn.value.trim();const ok=/^https?:\/\//i.test(v);mapBt.disabled=!ok;mapBt.dataset.url=v;};
+ mapIn.addEventListener('input',sync);sync();
+ mapBt.addEventListener('click',()=>{const u=mapBt.dataset.url;if(u)window.open(u,'_blank','noopener');});
 }
 const navT=$('#navToggle'),navM=$('#siteNav');
 navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});

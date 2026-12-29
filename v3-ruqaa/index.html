@@ -225,6 +225,18 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 .step p{color:var(--muted);margin:0;font-size:.98rem}
 #rare form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(8,127,121,.07);max-width:760px}
 #rare form h3{font-size:1.6rem;margin:0 0 12px;color:var(--navy)}
+
+/* ---- buy: two routes + request form ---- */
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+@media(max-width:760px){.buy-grid{grid-template-columns:1fr}}
+.buy-card{background:#fff;border:1px solid var(--line);border-top:8px solid var(--blue2);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(8,127,121,.07);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.buy-card.soon-step{border-top-color:#D69A25}
+.buy-card h3{font-size:1.55rem;margin:0;color:var(--navy)}
+.buy-card p{color:var(--muted);margin:0}
+.buy-card .btn{margin-top:auto}
+#buy form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(8,127,121,.07);max-width:760px}
+#buy form h3{font-size:1.6rem;margin:0 0 12px;color:var(--navy)}
+#buy form .note{margin:4px 0 0}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
@@ -386,9 +398,41 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <p class="note">لو الدوا ناقص وضروري، اسأل الطبيب أو الصيدلي عن بديل آمن، ودوائي مش بيغيّر دوا ولا جرعة.</p>
 </form></section>
 
-<section id="buy"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><div class="split"><div><h2>اشتري من عندنا أو من عند الصيدلية</h2><p class="lead">لما الشبكة تجهز هتختار: تطلب من دوائي أو تتواصل مع الصيدلية القريبة وتشتري منها مباشرة. الشراء والتوصيل لسه مرحلة جاية.</p>
-<button class="btn" type="button" disabled aria-disabled="true">اشتري من عندنا — قريباً</button> <a class="btn ghost" href="#pharmacies">اشتري من الصيدلية</a></div>
-</div></section>
+<section id="buy"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>اشتري من عندنا أو من عند الصيدلية</h2>
+<p class="lead">لما الشبكة تجهز هيكون قدامك طريقين: تطلب من دوائي وتوصلك، أو تتواصل مع الصيدلية القريبة وتشتري منها مباشرة. الشراء والتوصيل لسه مرحلة جاية — ومفيش أسعار بنعلنها قبل ما تبقى حقيقية.</p>
+<div class="buy-grid">
+<article class="buy-card soon-step">
+<span class="badge soon-badge">قريباً — محتاج سيرفر</span>
+<h3>اطلب من دوائي</h3>
+<p>تختار الدوا وتوصلك لحد البيت. محتاج سيرفر للطلبات ودفع أونلاين، فالزرار ده مقفول عن قصد.</p>
+<button class="btn ghost" type="button" disabled>اطلب بالتوصيل</button>
+</article>
+<article class="buy-card">
+<span class="badge">متاح دلوقتي</span>
+<h3>اشتري من الصيدلية</h3>
+<p>تشوف الصيدليات المسجلة وتتواصل معاها وتشتري منها بنفسك. الدليل لسه بيتشكّل، وأول ما صيدليات تتأكد هتظهر فيه.</p>
+<a class="btn ghost" href="#pharmacies">شوف الصيدليات</a>
+</article>
+</div>
+<form id="buyForm" data-gas="buy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
+<h3 class="ruqaa">قوللنا عايز تشتري إيه</h3>
+<div class="f2">
+<label>اسم الدوا<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label>
+<label>الكمية<input name="qty" placeholder="مثال: علبة واحدة"></label>
+<label>المحافظة<input required name="gov" placeholder="مثال: الشرقية"></label>
+<label>رقم للتواصل<input required name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+</div>
+<label>الطريقة اللي تفضّلها
+<select name="method">
+<option value="delivery">توصيل من دوائي (لما يتفعّل)</option>
+<option value="pharmacy">أروح الصيدلية بنفسي</option>
+<option value="either">اللي أسهل</option>
+</select>
+</label>
+<button class="btn" type="submit">سجّل الطلب</button>
+<div class="ok" id="buyOk">وصل طلبك — هنكلمك على الرقم اللي سيبته.</div>
+<p class="note">ده تسجيل طلب مش عملية شراء: مفيش دفع ومفيش حجز، ومفيش سعر ملزم. السعر بيتحدد مع الصيدلية.</p>
+</form></section>
 
 <section id="interest"><h2>سجّل اهتمامك</h2><p class="lead">سيب إيميلك ونقولك أول ما النسخة الأولى تجهز. مجاناً ومن غير كارت.</p>
 <form id="interestForm" data-gas="interest" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post" style="max-width:560px"><label>الإيميل<input required type="email" name="email" autocomplete="email"></label><button class="btn" type="submit">سجّل اهتمامك</button><div class="ok" id="interestOk">اتسجل اهتمامك، شكراً لثقتك.</div></form></section>

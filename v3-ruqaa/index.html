@@ -240,11 +240,23 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 
 /* rare grew tall: its syringe would sit over the form note on narrow screens — hide it there */
 @media(max-width:760px){#rare .syringe{display:none}}
+
+/* ---- expert: two routes + question form ---- */
+#expert{background:var(--cream);--tc:var(--blue2)}
+.expert-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+@media(max-width:760px){.expert-grid{grid-template-columns:1fr}}
+.expert-card{background:#fff;border:1px solid var(--line);border-top:8px solid var(--blue2);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(8,127,121,.07);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.expert-card.soon-step{border-top-color:#D69A25}
+.expert-card h3{font-size:1.55rem;margin:0;color:var(--navy)}
+.expert-card p{color:var(--muted);margin:0}
+.expert-card .btn{margin-top:auto}
+#expert form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(8,127,121,.07);max-width:760px}
+#expert form h3{font-size:1.6rem;margin:0 0 12px;color:var(--navy)}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
 <button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
-<nav id="siteNav" aria-label="أقسام الموقع" hidden><a href="#plans">الاشتراكات</a><a href="#customers">العملاء</a><a href="#pharmacies">الصيدليات</a><a href="#find">العثور على الدواء</a><a href="#rare">الأدوية النادرة</a><a href="#buy">اشتري</a><a href="#interest">سجّل اهتمامك</a></nav></header>
+<nav id="siteNav" aria-label="أقسام الموقع" hidden><a href="#plans">الاشتراكات</a><a href="#customers">العملاء</a><a href="#pharmacies">الصيدليات</a><a href="#find">العثور على الدواء</a><a href="#rare">الأدوية النادرة</a><a href="#buy">اشتري</a><a href="#expert">الخبير</a><a href="#interest">سجّل اهتمامك</a></nav></header>
 
 <main id="top"><div class="hero">
 <div class="stage" aria-label="حركة افتتاحية: إيد بتدي دواء لست كبيرة، ثم شخص مبتسم، ثم لوجو دوائي">
@@ -437,7 +449,43 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <p class="note">ده تسجيل طلب مش عملية شراء: مفيش دفع ومفيش حجز، ومفيش سعر ملزم. السعر بيتحدد مع الصيدلية.</p>
 </form></section>
 
-<section id="interest"><h2>سجّل اهتمامك</h2><p class="lead">سيب إيميلك ونقولك أول ما النسخة الأولى تجهز. مجاناً ومن غير كارت.</p>
+<section id="expert"><h2>خبير الأمراض البسيطة</h2>
+<p class="lead">للأسئلة البسيطة اللي مش محتاجة عيادة: برد، صداع، مغص، حرقان معدة. بنجاوبك بحدود — إحنا مش دكاترة، ومش بنشخّص ومش بنوصف دوا.</p>
+<div class="expert-grid">
+<article class="expert-card soon-step">
+<span class="badge soon-badge">قريباً — محتاج سيرفر</span>
+<h3>دردشة فورية</h3>
+<p>الردّ الفوري محتاج سيرفر وخبير بيجاوب. الشات نفسه لسه مش شغّال، ومش هنعمل زرار بيدّعي العكس.</p>
+<button class="btn ghost" type="button" disabled>ابدأ دردشة</button>
+</article>
+<article class="expert-card">
+<span class="badge">متاح دلوقتي</span>
+<h3>ابعت سؤالك</h3>
+<p>اكتب سؤالك في الفورم اللي تحت، بيتسجل فعلاً وهنرجعلك عليه.</p>
+<a class="btn ghost" href="#expertForm">اكتب سؤالك</a>
+</article>
+</div>
+<form id="expertForm" data-gas="expert" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
+<h3 class="ruqaa">سؤال للخبير</h3>
+<label>الموضوع
+<select name="topic" required>
+<option value="cold">برد أو زكام</option>
+<option value="headache">صداع</option>
+<option value="stomach">مغص أو حرقان معدة</option>
+<option value="allergy">حساسية</option>
+<option value="other">حاجة تانية</option>
+</select>
+</label>
+<label>اكتب سؤالك<input required name="question" placeholder="مثال: البرد مستمر ٣ أيام، أعمل إيه؟"></label>
+<label>تفاصيل إضافية <span class="hint">(اختياري)</span><textarea name="details" rows="3" placeholder="مثال: معايا برد وحرارة بسيطة، مش باخد دوا غير البارسيتامول"></textarea></label>
+<div class="f2">
+<label>الاسم <span class="hint">(اختياري)</span><input name="name"></label>
+<label>رقم للتواصل <span class="hint">(اختياري)</span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+</div>
+<button class="btn" type="submit">ابعت السؤال</button>
+<div class="ok" id="expertOk">وصل سؤالك — هنرجعلك عليه.</div>
+<p class="note">لو الأعراض شديدة، أو مستمرة، أو معاك طفل صغير أو حامل أو مريض مزمن — ده مكانه الدكتور مش الموقع. ولو حالة طارئة اتصل بالإسعاف فوراً.</p>
+</form></section><section id="interest"><h2>سجّل اهتمامك</h2><p class="lead">سيب إيميلك ونقولك أول ما النسخة الأولى تجهز. مجاناً ومن غير كارت.</p>
 <form id="interestForm" data-gas="interest" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post" style="max-width:560px"><label>الإيميل<input required type="email" name="email" autocomplete="email"></label><button class="btn" type="submit">سجّل اهتمامك</button><div class="ok" id="interestOk">اتسجل اهتمامك، شكراً لثقتك.</div></form></section>
 </main>
 <div id="pillbox" aria-hidden="true"><div class="lid"></div><div class="box">دوائي</div></div>
@@ -470,7 +518,7 @@ const navT=$('#navToggle'),navM=$('#siteNav');
 navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#patient').hidden=t.dataset.panel!=='patient';$('#follower').hidden=t.dataset.panel!=='follower';}));
-const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.',invite:'الدعوة اتسجلت — الإشعار هيوصله لما الربط يشتغل.'};
+const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.',invite:'الدعوة اتسجلت — الإشعار هيوصله لما الربط يشتغل.',rare:'وصل طلبك — بنحاول نلاقيه ونرجعلك.',buy:'وصل طلبك — هنكلمك على الرقم اللي سيبته.',expert:'وصل سؤالك — هنرجعلك عليه.'};
 
 /* find tabs */
 (()=>{const tb=[...document.querySelectorAll('#find .tab')];if(!tb.length)return;tb.forEach(t=>t.addEventListener('click',()=>{tb.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',String(on));const pn=document.getElementById(x.getAttribute('aria-controls'));if(pn)pn.hidden=!on;});}));})();

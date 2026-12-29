@@ -31,7 +31,7 @@ form{display:grid;gap:12px}label{font-weight:600}input,select,textarea{width:100
 #pillbox .lid{position:absolute;top:4px;left:0;right:0;height:16px;background:var(--green);border-radius:8px;transform:rotate(-7deg)}
 .pill{position:fixed;z-index:39;width:18px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--green) 50%,#fff 50%);border:1px solid #9fc9e8;pointer-events:none;animation:fall 1.5s ease-in forwards}
 @keyframes fall{to{transform:translateY(46vh) rotate(300deg);opacity:0}}
-footer{background:var(--black);color:#fff;padding:36px 18px;text-align:center}footer img{height:76px;margin:auto;background:#fff;border-radius:16px;padding:6px}
+footer{background:var(--navy);color:#fff;padding:36px 18px;text-align:center}footer img{height:76px;margin:auto;background:#fff;border-radius:16px;padding:6px}
 @media(max-width:760px){.split{grid-template-columns:1fr}header .logo{height:42px}header .btn{padding:8px 14px}.stage{min-height:300px;height:48vh}#pillbox{left:4px;top:96px;transform:scale(.78);transform-origin:top left}section{padding:42px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene1,.scene2{display:none}.scene3{opacity:1}#pillbox{display:none}}
 
@@ -104,12 +104,13 @@ h1,h2,h3,h4{font-family:var(--font-thuluth);font-weight:400;line-height:1.35;let
 #pharmacies h2::after{display:none}
 #pharmacies form{background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(7,59,115,.08)}
 #pharmacies .note{background:#f2fbf6}
-#find{--tc:var(--blue2)}#rare{--tc:var(--green-dark)}#buy{--tc:var(--navy)}#interest{--tc:var(--green)}
+#find{--tc:var(--blue2);background:var(--soft)}#rare{--tc:var(--green-dark)}#buy{--tc:var(--navy)}#interest{--tc:var(--green)}
 section{border-top:8px solid var(--tc,transparent);padding-block:60px}
 #plans,#customers,#rare,#buy,#interest{background:var(--cream)}
 #customers .card,#rare .note,#buy .btn.ghost{background:#fffdf9}
 #customers{padding-block:74px}#find{padding-block:80px}#rare{padding-block:56px}#buy{padding-block:74px}
-#plans h2{color:var(--green-dark)}#customers h2{color:var(--blue)}
+#plans h2{color:var(--green-dark)}#customers h2{color:#fff;display:inline-block;background:var(--blue);padding:.1em .55em .2em;border-radius:16px}
+#customers h2::after{display:none}
 #find h2{color:#0b7fb8}#rare h2{color:var(--green-dark)}#buy h2{color:var(--navy)}#interest h2{color:var(--green-dark)}
 #find h2::after,#customers h2::after{background:linear-gradient(90deg,var(--blue) 62%,var(--black) 62%)}
 #find .split,#buy .split{grid-template-columns:1fr;max-width:760px}

@@ -116,10 +116,30 @@ section{border-top:8px solid var(--tc,transparent);padding-block:60px}
 #find .split,#buy .split{grid-template-columns:1fr;max-width:760px}
 #find .split>div,#buy .split>div{width:100%}
 @media(max-width:760px){section{padding-block:44px}#customers,#find,#buy{padding-block:50px}}
+
+/* ---- header: hamburger + dropdown (mobile and desktop) ---- */
+header{position:sticky;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:2px solid var(--blue);border-radius:12px;background:#fff;cursor:pointer;margin-inline-start:auto}
+.nav-toggle span{display:block;height:3px;border-radius:2px;background:var(--navy);transition:transform .2s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+header nav{position:absolute;top:100%;inset-inline:0;display:flex;flex-direction:column;gap:0;padding:8px 14px 12px;background:#fff;border-bottom:4px solid var(--black);box-shadow:0 16px 32px rgba(7,59,115,.16);max-height:76vh;overflow:auto;z-index:60;white-space:normal}
+header nav[hidden]{display:none}
+header nav a{font-family:var(--font-body);font-size:1.05rem;font-weight:600;color:var(--navy);padding:13px 6px;border-bottom:1px solid var(--line)}
+header nav a:last-child{color:var(--green-dark);font-weight:700;border-bottom:0}
+header nav a:hover{color:var(--blue);border-bottom-color:var(--line)}
+/* ---- one line saying what Dawaey is ---- */
+.hero p.what{font-size:1.02rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;display:inline-block;margin:0 auto 18px}
+/* ---- status tokens (defined, not used beyond the one example) ---- */
+:root{--status-available:#16845B;--status-pending:#D69A25;--status-out:#C94B50;--status-stale:#718096}
+.status-demo{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;color:var(--muted);margin:0 0 10px}
+.status-demo .dot{width:10px;height:10px;border-radius:50%;background:var(--status-available);flex:none}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
-<nav aria-label="أقسام الموقع"><a href="#plans">الاشتراكات</a><a href="#customers">العملاء</a><a href="#pharmacies">الصيدليات</a><a href="#find">العثور على الدواء</a><a href="#rare">الأدوية النادرة</a><a href="#buy">اشتري</a></nav>
-<a class="btn blue" href="#interest">سجّل اهتمامك</a></header>
+<a class="btn blue" href="#interest">سجّل اهتمامك</a>
+<button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+<nav id="siteNav" aria-label="أقسام الموقع" hidden><a href="#plans">الاشتراكات</a><a href="#customers">العملاء</a><a href="#pharmacies">الصيدليات</a><a href="#find">العثور على الدواء</a><a href="#rare">الأدوية النادرة</a><a href="#buy">اشتري</a><a href="#interest">سجّل اهتمامك</a></nav></header>
 
 <main id="top"><div class="hero">
 <div class="stage" aria-label="حركة افتتاحية: إيد بتدي دواء لست كبيرة، ثم شخص مبتسم، ثم لوجو دوائي">
@@ -128,6 +148,7 @@ section{border-top:8px solid var(--tc,transparent);padding-block:60px}
 <div class="scene scene3"><img src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></div>
 <div class="caption">إيد بتطمن إيد… ودوائي معك في كل خطوة</div></div>
 <h1>معك.. في كل خطوة</h1><p>دوائي يذكّر بابا وماما بالجرعة بخط كبير وصوت واضح، ويطمنك لو فاتت، <span class="key">بموافقتهم</span> ومن غير ما حد يحس إنه تحت المراقبة.</p>
+<p class="what">تنظيم الدوا، والبحث عن أي دوا، وصيدليات مشاركة — في مكان واحد.</p>
 <a class="btn" href="#interest">ابدأ الآن</a> <button class="btn ghost" id="replay" type="button">عيد الحركة</button>
 </div>
 
@@ -155,6 +176,7 @@ section{border-top:8px solid var(--tc,transparent);padding-block:60px}
 <img src="assets/p04.webp" alt="راجل كبير بيقرا علبة الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
 
 <section id="find"><div class="split"><div><h2>العثور على الدواء مجاناً</h2><p class="lead">اكتب اسم الدوا وهنساعدك تدور عليه في الصيدليات المسجلة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
+<p class="status-demo"><span class="dot"></span> متوفر — مثال لشكل الحالة لما البحث يشتغل</p>
 <form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label><button class="btn blue" type="submit">دوّر مجاناً</button><div class="ok" id="findOk"></div></form></div></div></section>
 
 <section id="rare"><h2>الأدوية النادرة</h2><p class="lead">بحث أوسع وتواصل مع صيدليات مشتركة للأدوية صعبة التوفر، ضمن اشتراك البرو في مرحلة جاية. من غير سعر محدد ومن غير وعد بالتوفر.</p>
@@ -172,6 +194,9 @@ section{border-top:8px solid var(--tc,transparent);padding-block:60px}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#replay').addEventListener('click',()=>{const st=$('.stage');const c=st.cloneNode(true);st.replaceWith(c);});
+const navT=$('#navToggle'),navM=$('#siteNav');
+navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
+navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#patient').hidden=t.dataset.panel!=='patient';$('#follower').hidden=t.dataset.panel!=='follower';}));
 const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.'};
 $$('form[data-gas]').forEach(f=>{f.addEventListener('submit',async e=>{e.preventDefault();const o=f.querySelector('.ok');const kind=f.dataset.gas;const d=new FormData(f);d.append('kind',kind);if(o){o.style.display='block';o.textContent='بنبعت…';}try{await fetch(f.action,{method:'POST',body:d,mode:'no-cors'});if(o)o.textContent=MSG[kind]||'وصلنا.';f.reset();}catch(_){if(o)o.textContent='ماحصلش الإرسال. جرّب تاني بعد شوية.';}});});

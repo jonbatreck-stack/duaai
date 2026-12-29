@@ -136,16 +136,14 @@ header nav a:hover{color:var(--blue);border-bottom-color:var(--line)}
 .status-demo{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;color:var(--muted);margin:0 0 10px}
 .status-demo .dot{width:10px;height:10px;border-radius:50%;background:var(--status-available);flex:none}
 
-/* ---- teal palette preview (colours only; logo, photos, type, motion unchanged) ---- */
-:root{
- --blue:#087F79;--blue2:#13A89E;--green:#0E7C74;--green-dark:#0A5F5A;--navy:#0C4F4B;
- --black:#263B43;--cream:#E8F5F2;--soft:#E8F5F2;--line:#cfe6e1;--muted:#4a5f66;
- --status-available:#16845B;--status-pending:#D69A25;--status-out:#C94B50;--status-stale:#718096;
- --mint:#BCE9DF;
-}
+/* ---- decorative syringe: 3 sections only, desktop margin, never over content ---- */
+section{position:relative;overflow:hidden}
+.syringe{position:absolute;inset-inline-end:6px;bottom:10px;height:118px;width:auto;opacity:.16;color:var(--navy);pointer-events:none;transform-origin:50% 50%;will-change:transform}
+@media(max-width:760px){.syringe{height:86px;bottom:6px;inset-inline-end:4px;opacity:.13}}
+
+:root{--blue:#087F79;--blue2:#13A89E;--green:#0E7C74;--green-dark:#0A5F5A;--navy:#0C4F4B;--black:#263B43;--cream:#E8F5F2;--soft:#E8F5F2;--line:#cfe6e1;--muted:#4a5f66;--mint:#BCE9DF}
 body{background:#F3F6F8}
 header{background:#fff;border-bottom:3px solid var(--blue);box-shadow:0 6px 18px rgba(12,79,75,.10)}
-header nav{border-bottom-color:var(--navy)}
 .btn{background:var(--blue);box-shadow:0 8px 20px rgba(8,127,121,.22)}
 .btn.blue{background:var(--blue)}
 .btn.ghost{color:var(--navy);border-color:var(--blue);background:#fff}
@@ -158,9 +156,6 @@ header nav{border-bottom-color:var(--navy)}
 section h2::after{background:linear-gradient(90deg,var(--blue2) 62%,var(--navy) 62%)}
 #pharmacies h2,#customers h2{background:var(--blue)}
 footer{background:var(--navy);border-top-color:var(--blue2)}
-#pillbox .box{background:linear-gradient(160deg,var(--blue2),var(--navy))}
-#pillbox .lid{background:var(--navy)}
-.pill{background:linear-gradient(90deg,var(--navy) 50%,var(--blue2) 50%)}
 .note{background:#f2fbf8;border-inline-start-color:var(--blue2)}
 .ok{background:#e4f6f1;color:#0A5F5A}
 input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(--blue)}
@@ -192,7 +187,7 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <div id="follower" hidden><h3 class="ruqaa">للمتابع</h3><p>تعرف إن الجرعة اتسجلت، ويجيلك تنبيه لو فاتت بعد مهلة، كله بموافقة بابا أو ماما وبصلاحيات واضحة يقدروا يوقفوها.</p></div></div>
 <img src="../../v3-ruqaa/assets/p03.webp" alt="بنت بتدي مامتها قرص الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
 
-<section id="pharmacies"><h2>الصيدليات</h2><p class="lead">شبكة صيدليات بتتبني دلوقتي. لو صيدليتك عاوزة تسجل معانا، ده <span class="key">قسم التسجيل الداخلي</span> للصيدليات.</p>
+<section id="pharmacies"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الصيدليات</h2><p class="lead">شبكة صيدليات بتتبني دلوقتي. لو صيدليتك عاوزة تسجل معانا، ده <span class="key">قسم التسجيل الداخلي</span> للصيدليات.</p>
 <div class="split"><form id="pharmacyForm" data-gas="pharmacy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><h3 class="ruqaa">تسجيل صيدلية معانا</h3>
 <label>اسم الصيدلية<input required name="pharmacy" autocomplete="organization"></label>
 <label>اسم المسؤول<input required name="owner" autocomplete="name"></label>
@@ -208,10 +203,10 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <p class="status-demo"><span class="dot"></span> متوفر — مثال لشكل الحالة لما البحث يشتغل</p>
 <form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label><button class="btn blue" type="submit">دوّر مجاناً</button><div class="ok" id="findOk"></div></form></div></div></section>
 
-<section id="rare"><h2>الأدوية النادرة</h2><p class="lead">بحث أوسع وتواصل مع صيدليات مشتركة للأدوية صعبة التوفر، ضمن اشتراك البرو في مرحلة جاية. من غير سعر محدد ومن غير وعد بالتوفر.</p>
+<section id="rare"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الأدوية النادرة</h2><p class="lead">بحث أوسع وتواصل مع صيدليات مشتركة للأدوية صعبة التوفر، ضمن اشتراك البرو في مرحلة جاية. من غير سعر محدد ومن غير وعد بالتوفر.</p>
 <div class="note">لو الدوا ناقص وضروري، اسأل الطبيب أو الصيدلي عن بديل آمن، ودوائي مش بيغيّر دوا ولا جرعة.</div></section>
 
-<section id="buy"><div class="split"><div><h2>اشتري من عندنا أو من عند الصيدلية</h2><p class="lead">لما الشبكة تجهز هتختار: تطلب من دوائي أو تتواصل مع الصيدلية القريبة وتشتري منها مباشرة. الشراء والتوصيل لسه مرحلة جاية.</p>
+<section id="buy"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><div class="split"><div><h2>اشتري من عندنا أو من عند الصيدلية</h2><p class="lead">لما الشبكة تجهز هتختار: تطلب من دوائي أو تتواصل مع الصيدلية القريبة وتشتري منها مباشرة. الشراء والتوصيل لسه مرحلة جاية.</p>
 <button class="btn" type="button" disabled aria-disabled="true">اشتري من عندنا — قريباً</button> <a class="btn ghost" href="#pharmacies">اشتري من الصيدلية</a></div>
 </div></section>
 
@@ -223,6 +218,20 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#replay').addEventListener('click',()=>{const st=$('.stage');const c=st.cloneNode(true);st.replaceWith(c);});
+/* syringe: v18-style spin — faster with scroll, settles back to a slow idle turn */
+const syrAll=[...document.querySelectorAll('.syringe')];
+if(syrAll.length){
+ const reduceM=matchMedia('(prefers-reduced-motion: reduce)');
+ let rot=0,speed=0.35,lastY=scrollY,lastT=performance.now(),raf=null;
+ const tick=t=>{const dt=Math.max(16,t-lastT);lastT=t;
+  speed=Math.min(28,speed+((scrollY-lastY)/dt)*7);lastY=scrollY;
+  speed+= (0.35-speed)*0.06;
+  rot+=speed;
+  for(const el of syrAll){el.style.transform='rotate('+rot.toFixed(1)+'deg)';}
+  raf=requestAnimationFrame(tick);};
+ if(!reduceM.matches){raf=requestAnimationFrame(tick);}
+ addEventListener('scroll',()=>{if(reduceM.matches)return;lastY=scrollY;},{passive:true});
+}
 const navT=$('#navToggle'),navM=$('#siteNav');
 navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});

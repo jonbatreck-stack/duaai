@@ -198,6 +198,19 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 .consent p{color:var(--muted);margin:0 0 10px}
 .invite{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;max-width:560px}
 .invite h3{font-size:1.55rem;margin:0 0 10px;color:var(--navy)}
+
+/* ---- find: three ways to search ---- */
+#find .tab-panel{max-width:760px}
+#find form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(8,127,121,.07);margin-top:4px}
+#find .status-demo{margin-top:14px}
+.soon{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(8,127,121,.07)}
+.soon h3{font-size:1.5rem;margin:10px 0 8px;color:var(--navy)}
+.soon p{color:var(--muted);margin:0 0 12px}
+.soon-badge{background:#fdf3dd;color:#8a6212}
+.soon .note{margin:14px 0 0}
+.off-field{display:block;font-weight:600;color:var(--muted);margin:0 0 12px}
+.off-field input{opacity:.55;cursor:not-allowed;background:#f4f7f6}
+.btn[disabled]{opacity:.45;pointer-events:none}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
@@ -278,9 +291,44 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 </form>
 <img src="assets/p04.webp" alt="راجل كبير بيقرا علبة الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
 
-<section id="find"><div class="split"><div><h2>العثور على الدواء مجاناً</h2><p class="lead">اكتب اسم الدوا وهنساعدك تدور عليه في الصيدليات المسجلة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
+<section id="find">
+<h2>العثور على الدواء مجاناً</h2>
+<p class="lead">ثلاث طرق تدور بيها: باسم الدوا، أو بوصف شكله، أو بصورة العلبة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
+<div class="tabs" role="tablist" aria-label="طرق البحث">
+<button class="tab" type="button" role="tab" id="tabName" aria-controls="panelName" aria-selected="true">بالاسم</button>
+<button class="tab" type="button" role="tab" id="tabPhoto" aria-controls="panelPhoto" aria-selected="false">بالصورة</button>
+<button class="tab" type="button" role="tab" id="tabDesc" aria-controls="panelDesc" aria-selected="false">بالوصف</button>
+</div>
+<div class="tab-panel" id="panelName" role="tabpanel" aria-labelledby="tabName">
+<form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
+<input type="hidden" name="mode" value="name">
+<label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label>
+<label>المحافظة أو المنطقة <span class="hint">(اختياري — بتساعدنا ندوّر قريب منك)</span><input name="area" placeholder="مثال: الزقازيق"></label>
+<button class="btn" type="submit">دوّر مجاناً</button>
+<div class="ok" id="findOk"></div>
+</form>
 <p class="status-demo"><span class="dot"></span> متوفر — مثال لشكل الحالة لما البحث يشتغل</p>
-<form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label><button class="btn blue" type="submit">دوّر مجاناً</button><div class="ok" id="findOk"></div></form></div></div></section>
+</div>
+<div class="tab-panel" id="panelPhoto" role="tabpanel" aria-labelledby="tabPhoto" hidden>
+<div class="soon">
+<span class="badge soon-badge">قريباً — محتاج سيرفر</span>
+<h3>ابحث بصورة العلبة</h3>
+<p>تصوير العلبة أسهل من كتابة الاسم، بس قراءة الصورة محتاجة سيرفر شغّال. الحقل اللي تحت مقفول دلوقتي عن قصد، مش زرار بيدّعي إنه شغال.</p>
+<label class="off-field">صورة العلبة<input type="file" accept="image/*" disabled></label>
+<button class="btn ghost" type="button" disabled>ارفع الصورة</button>
+<p class="note">لحد ما ده يشتغل، استخدم تاب <b>بالاسم</b> أو <b>بالوصف</b> — الاتنين بيسجلوا طلبك فعلاً.</p>
+</div>
+</div>
+<div class="tab-panel" id="panelDesc" role="tabpanel" aria-labelledby="tabDesc" hidden>
+<form id="descForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
+<input type="hidden" name="mode" value="description">
+<label>اوصف الدوا<input required name="description" placeholder="مثال: علبة صغيرة بيضا، شريط أحمر، الاسم بخط أزرق"></label>
+<label>تفاصيل تساعدنا <span class="hint">(اختياري)</span><textarea name="extra" rows="3" placeholder="مثال: دوا ضغط، العلبة القديمة خلصت"></textarea></label>
+<button class="btn" type="submit">ابعت الوصف</button>
+<div class="ok" id="descOk">وصل وصفك — هنراجعه ونرجعلك.</div>
+</form>
+</div>
+</section>
 
 <div class="dir" id="pharmacyDir">
 <h3 class="ruqaa">دليل الصيدليات المشاركة</h3>
@@ -344,6 +392,9 @@ navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(c
 navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#patient').hidden=t.dataset.panel!=='patient';$('#follower').hidden=t.dataset.panel!=='follower';}));
 const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.',invite:'الدعوة اتسجلت — الإشعار هيوصله لما الربط يشتغل.'};
+
+/* find tabs */
+(()=>{const tb=[...document.querySelectorAll('#find .tab')];if(!tb.length)return;tb.forEach(t=>t.addEventListener('click',()=>{tb.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',String(on));const pn=document.getElementById(x.getAttribute('aria-controls'));if(pn)pn.hidden=!on;});}));})();
 $$('form[data-gas]').forEach(f=>{f.addEventListener('submit',async e=>{e.preventDefault();const o=f.querySelector('.ok');const kind=f.dataset.gas;const d=new FormData(f);d.append('kind',kind);if(o){o.style.display='block';o.textContent='بنبعت…';}try{await fetch(f.action,{method:'POST',body:d,mode:'no-cors'});if(o)o.textContent=MSG[kind]||'وصلنا.';f.reset();}catch(_){if(o)o.textContent='ماحصلش الإرسال. جرّب تاني بعد شوية.';}});});
 let last=0;addEventListener('scroll',()=>{const now=Date.now();if(innerWidth<760||now-last<420||matchMedia('(prefers-reduced-motion: reduce)').matches)return;last=now;const p=document.createElement('span');p.className='pill';p.style.left=(22+Math.random()*18)+'px';p.style.top='178px';document.body.appendChild(p);setTimeout(()=>p.remove(),1600);},{passive:true});
 </script></body></html>

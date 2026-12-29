@@ -105,6 +105,10 @@
   .card{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
   .card h3{font-size:20px;color:var(--navy);margin-bottom:6px}
   .card p{color:var(--muted);font-size:15.5px}
+  .ico{width:26px;height:26px;flex:none;color:var(--navy)}
+  .ico .g{stroke:var(--green)}
+  .band-navy .ico,.band-green .ico{color:#fff}
+  .band-navy .ico .g,.band-green .ico .g{stroke:#DFF6E8}
 
   /* dark + green bands (navy/green ~20% + ~10%) */
   .band-navy{background:var(--navy);color:#fff;border:0}
@@ -213,7 +217,7 @@
 
   <section id="customers">
     <div class="wrap">
-      <div class="sec-head"><h2>العملاء</h2><span class="chip on">متاح في النسخة الأولى</span></div>
+      <div class="sec-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><circle class="g" cx="17" cy="9.5" r="2.4"/><path class="g" d="M15.5 14.6c2.4.1 4.2 1.6 4.7 4.4"/></svg><h2>العملاء</h2><span class="chip on">متاح في النسخة الأولى</span></div>
       <p class="sec-sub">ناس كتير بتستخدم دوائي من ناحيتين: اللي بياخد الدوا، واللي بيتابعه من بعيد.</p>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-panel="patient">المريض</button>
@@ -236,7 +240,7 @@
 
   <section id="pharmacies" class="band-navy">
     <div class="wrap">
-      <div class="sec-head"><h2>الصيدليات</h2><span class="chip next">مرحلة جاية</span></div>
+      <div class="sec-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path class="g" d="M12 8.5v7M8.5 12h7"/></svg><h2>الصيدليات</h2><span class="chip next">مرحلة جاية</span></div>
       <p class="sec-sub">الصيدلية هتربط حسابها بعدين، وتستقبل طلبات البحث عن دوا من غير ما تنشر أسعار. التسجيل هنا بيسجّل اهتمامك بس.</p>
       <form id="pharmacyForm" data-gas="pharmacy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
         <div><label for="ph-name">اسم الصيدلية</label><input id="ph-name" name="pharmacy" placeholder="مثال: صيدلية النور" required></div>
@@ -250,7 +254,7 @@
 
   <section id="find">
     <div class="wrap">
-      <div class="sec-head"><h2>العثور على الدوا مجانًا</h2><span class="chip next">مرحلة جاية</span></div>
+      <div class="sec-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><path class="g" d="M8.2 10.5h4.6"/></svg><h2>العثور على الدوا مجانًا</h2><span class="chip next">مرحلة جاية</span></div>
       <p class="sec-sub">تكتب اسم الدوا، وإحنا بنسأل الصيدليات المسجلة القريبة منك. البحث نفسه مجاني ومش محتاج اشتراك.</p>
       <form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
         <div><label for="find-med">اسم الدوا</label><input id="find-med" name="medicine" placeholder="مثال: كونكور ٥ مجم" required></div>
@@ -262,7 +266,7 @@
 
   <section id="rare" class="band-green">
     <div class="wrap">
-      <div class="sec-head"><h2>الأدوية النادرة</h2><span class="chip next">اشتراك برو — مرحلة جاية</span></div>
+      <div class="sec-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2 4.2 4.5.6-3.3 3.2.8 4.6L12 15l-4 2.1.8-4.6L5.5 9.3l4.5-.6z"/><path class="g" d="M12 18.5v2"/></svg><h2>الأدوية النادرة</h2><span class="chip next">اشتراك برو — مرحلة جاية</span></div>
       <p class="sec-sub">لما الدوا مش موجود في صيدليات محيطك، بنجمعه لك من كذا صيدلية في مكان واحد. الخدمة دي جوه اشتراك برو، ولسه مش شغالة.</p>
     </div>
   </section>

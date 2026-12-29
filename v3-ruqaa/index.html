@@ -252,6 +252,18 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 .expert-card .btn{margin-top:auto}
 #expert form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(8,127,121,.07);max-width:760px}
 #expert form h3{font-size:1.6rem;margin:0 0 12px;color:var(--navy)}
+
+/* ---- plans: what is live vs what still needs a server ---- */
+.plans-clarity{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(8,127,121,.07)}
+.plans-clarity h3{font-size:1.55rem;margin:0 0 12px;color:var(--navy)}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.pc-grid{grid-template-columns:1fr}}
+.pc ul{margin:10px 0 0;padding-inline-start:20px}
+.pc li{margin:5px 0;color:var(--black)}
+.plans-clarity .note{margin:16px 0 0}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:12px}
+footer .flinks a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+footer .flinks a:hover{text-decoration:underline}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
@@ -272,7 +284,14 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <section id="plans"><h2>الاشتراكات</h2><p class="lead">ابدأ <span class="key">مجاناً</span>، واختار اللي يناسب عيلتك. الأسعار النهائية هتتعلن قبل الإطلاق، مفيش أرقام مخترعة.</p>
 <div class="grid"><article class="card green"><span class="badge">متاح للتجربة</span><h3>المجاني</h3><p>تذكير بالجرعة، تسجيل «خدت الدوا»، وتنبيه قبل ما الدوا يخلص.</p></article>
 <article class="card"><span class="badge blue">قيد البناء</span><h3>العائلي</h3><p>متابعة أكتر من شخص وإشعارات للعيلة بموافقة صاحب الدوا.</p></article>
-<article class="card dark"><span class="badge blue">مرحلة جاية</span><h3>البرو</h3><p>بحث الأدوية النادرة وخدمات إضافية للصيدليات المشتركة، من غير سعر محدد دلوقتي.</p></article></div></section>
+<article class="card dark"><span class="badge blue">مرحلة جاية</span><h3>البرو</h3><p>بحث الأدوية النادرة وخدمات إضافية للصيدليات المشتركة، من غير سعر محدد دلوقتي.</p></article></div><div class="plans-clarity">
+<h3>إيه المتاح دلوقتي وإيه اللي لسه؟</h3>
+<div class="pc-grid">
+<div class="pc"><span class="badge">متاح دلوقتي</span><ul><li>تسجيل اهتمامك بالإيميل</li><li>تسجيل صيدلية (للمراجعة قبل الإطلاق)</li><li>دعوة من العيلة بالإيميل</li><li>تسجيل طلب دوا بالاسم أو بالوصف</li><li>تسجيل طلب دوا نادر</li><li>تسجيل طلب شراء (مش عملية شراء)</li><li>إرسال سؤال للخبير</li></ul></div>
+<div class="pc"><span class="badge blue">قيد البناء — محتاج سيرفر أو تفعيل</span><ul><li>البحث بالصورة</li><li>الدردشة الفورية للخبير</li><li>المتابعة الفعلية بين أفراد العيلة</li><li>دليل صيدليات حقيقي</li><li>الطلب والتوصيل والدفع</li></ul></div>
+</div>
+<p class="note">مفيش أسعار على الموقع. الأسعار هتتعلن قبل الإطلاق، ومفيش موعد نهائي معلن.</p>
+</div></section>
 
 <section id="customers"><div class="split"><div><h2>العملاء</h2><p class="lead">دوائي معمول لطرفين: اللي بياخد الدوا، واللي بيطمن عليه.</p>
 <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-panel="patient">المريض</button><button class="tab" role="tab" aria-selected="false" data-panel="follower">المتابع</button></div>
@@ -489,7 +508,7 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <form id="interestForm" data-gas="interest" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post" style="max-width:560px"><label>الإيميل<input required type="email" name="email" autocomplete="email"></label><button class="btn" type="submit">سجّل اهتمامك</button><div class="ok" id="interestOk">اتسجل اهتمامك، شكراً لثقتك.</div></form></section>
 </main>
 <div id="pillbox" aria-hidden="true"><div class="lid"></div><div class="box">دوائي</div></div>
-<footer><img src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" loading="lazy" decoding="async"><p>دوائي — تذكير بالجرعة وطمأنينة للعيلة، بموافقة صاحب الدوا.</p></footer>
+<footer><img src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" loading="lazy" decoding="async"><p>دوائي — تذكير بالجرعة وطمأنينة للعيلة، بموافقة صاحب الدوا.</p><div class="flinks"><a href="about.html">عن دوائي</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="faq.html">الأسئلة الشائعة</a></div></footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#replay').addEventListener('click',()=>{const st=$('.stage');const c=st.cloneNode(true);st.replaceWith(c);});

@@ -183,6 +183,21 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 .example-badge{background:#fdf3dd;color:#8a6212}
 .empty-text{color:var(--muted);margin:0}
 @media(max-width:760px){.dir-card h4{font-size:1.35rem}}
+
+/* ---- customers: comparison, consent, invite ---- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:760px){.compare{grid-template-columns:1fr}}
+.cmp{background:#fff;border:1px solid var(--line);border-top:8px solid var(--blue2);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(8,127,121,.07)}
+.cmp:nth-child(2){border-top-color:var(--navy)}
+.cmp h3{font-size:1.6rem;margin:0 0 8px;color:var(--navy)}
+.cmp p{color:var(--muted);margin:0 0 10px}
+.cmp ul{margin:0;padding-inline-start:20px;color:var(--black)}
+.cmp li{margin:4px 0}
+.consent{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.consent h3{font-size:1.5rem;margin:0 0 8px;color:var(--navy)}
+.consent p{color:var(--muted);margin:0 0 10px}
+.invite{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;max-width:560px}
+.invite h3{font-size:1.55rem;margin:0 0 10px;color:var(--navy)}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
@@ -209,7 +224,34 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-panel="patient">المريض</button><button class="tab" role="tab" aria-selected="false" data-panel="follower">المتابع</button></div>
 <div id="patient"><h3 class="ruqaa">للمريض</h3><p>تذكير واضح في معاده، زرار واحد كبير «خدت الدوا»، وتراجع لو سجلت بالغلط. الزرار بيسجل إقرارك، مش بيعرف لوحده إنك خدت الدوا فعلاً.</p></div>
 <div id="follower" hidden><h3 class="ruqaa">للمتابع</h3><p>تعرف إن الجرعة اتسجلت، ويجيلك تنبيه لو فاتت بعد مهلة، كله بموافقة بابا أو ماما وبصلاحيات واضحة يقدروا يوقفوها.</p></div></div>
-<img src="assets/p03.webp" alt="بنت بتدي مامتها قرص الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
+<img src="assets/p03.webp" alt="بنت بتدي مامتها قرص الدوا" width="900" height="600" loading="lazy" decoding="async"></div>
+
+<div class="compare">
+<article class="cmp">
+<h3>المريض</h3>
+<p>اللي بياخد الدوا. شغله بسيط: يشوف اسم الدوا والوقت بخط كبير، يدوس «خدت الدوا»، ويقدر يتراجع لو سجل بالغلط.</p>
+<ul><li>تذكير واضح في معاده</li><li>زرار واحد كبير للتسجيل</li><li>تراجع عن آخر تسجيل</li></ul>
+</article>
+<article class="cmp">
+<h3>المتابع</h3>
+<p>اللي بيطمن من بعيد. بيشوف إن الجرعة اتسجلت، ويجيله تنبيه لو فاتت بعد مهلة — كله بموافقة صاحب الدوا.</p>
+<ul><li>متابعة أكتر من شخص</li><li>تنبيه لو الجرعة فاتت</li><li>مش بيغير دوا ولا جرعة</li></ul>
+</article>
+</div>
+
+<div class="consent">
+<h3>الموافقة والصلاحيات</h3>
+<p>صاحب الملف هو اللي يوافق على مين يتابعه، ويقدر يوقف المشاركة في أي وقت. المتابع بيشوف حالة الجرعة بس — مش بيقدر يغيّر دوا ولا جرعة ولا يوقف التذكير من غير إذن.</p>
+<p class="note">المشاركة نفسها لسه مرحلة جاية، والزرار اللي تحت بيسجل اهتمامك بالدعوة بس.</p>
+</div>
+
+<form id="inviteForm" class="invite" data-gas="invite" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
+<h3 class="ruqaa">دعوة من العيلة</h3>
+<label>إيميل الشخص اللي عايز تتابعه<input required type="email" name="email" autocomplete="email" placeholder="name@example.com"></label>
+<button class="btn" type="submit">ابعت الدعوة</button>
+<div class="ok" id="inviteOk">الدعوة اتسجلت — الإشعار هيوصله لما الربط يشتغل.</div>
+</form>
+</section>
 
 <section id="pharmacies"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الصيدليات</h2><p class="lead">شبكة صيدليات بتتبني دلوقتي. لو صيدليتك عاوزة تسجل معانا، ده <span class="key">قسم التسجيل الداخلي</span> للصيدليات.</p>
 <div class="split"><form id="pharmacyForm" data-gas="pharmacy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post">
@@ -301,7 +343,7 @@ const navT=$('#navToggle'),navM=$('#siteNav');
 navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#patient').hidden=t.dataset.panel!=='patient';$('#follower').hidden=t.dataset.panel!=='follower';}));
-const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.'};
+const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.',invite:'الدعوة اتسجلت — الإشعار هيوصله لما الربط يشتغل.'};
 $$('form[data-gas]').forEach(f=>{f.addEventListener('submit',async e=>{e.preventDefault();const o=f.querySelector('.ok');const kind=f.dataset.gas;const d=new FormData(f);d.append('kind',kind);if(o){o.style.display='block';o.textContent='بنبعت…';}try{await fetch(f.action,{method:'POST',body:d,mode:'no-cors'});if(o)o.textContent=MSG[kind]||'وصلنا.';f.reset();}catch(_){if(o)o.textContent='ماحصلش الإرسال. جرّب تاني بعد شوية.';}});});
 let last=0;addEventListener('scroll',()=>{const now=Date.now();if(innerWidth<760||now-last<420||matchMedia('(prefers-reduced-motion: reduce)').matches)return;last=now;const p=document.createElement('span');p.className='pill';p.style.left=(22+Math.random()*18)+'px';p.style.top='178px';document.body.appendChild(p);setTimeout(()=>p.remove(),1600);},{passive:true});
 </script></body></html>

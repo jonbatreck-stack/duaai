@@ -4,32 +4,30 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 body{background:#F3F6F8}
-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--blue);box-shadow:0 6px 18px rgba(12,79,75,.10);display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
-header .logo{height:44px;width:auto;object-fit:contain}
-.pagenav{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1;min-width:200px}
-.pagenav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:.98rem}
-.pagenav a[aria-current=page]{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .page{max-width:820px;margin:auto;padding:44px 18px 64px}
 .page h1{font-size:clamp(2.1rem,6vw,3.2rem);color:var(--navy);margin:0 0 6px}
 .page-lead{color:var(--muted);font-size:1.08rem;margin:0 0 6px}
 .updated{color:var(--muted);font-size:.95rem;margin:0 0 22px}
 .prose h2{font-size:1.6rem;margin:30px 0 8px;color:var(--navy)}
 .prose h2::after{display:none}
+.prose h3{font-size:1.25rem;margin:18px 0 4px;color:var(--navy)}
 .prose p{color:var(--black);margin:8px 0}
 .prose ul{padding-inline-start:22px;margin:8px 0}
 .prose li{margin:6px 0}
+.prose table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.97rem}
+.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.prose th{background:var(--soft);color:var(--navy)}
 .fill{background:#fdf3dd;border:2px dashed #d9a63c;border-radius:16px;padding:14px 16px;margin:14px 0;color:#6d4d0c;font-weight:600}
 .fill b{display:block;margin-bottom:4px}
 .warn{background:#f2fbf8;border-inline-start:6px solid var(--blue2);border-radius:14px;padding:14px 16px;margin:14px 0;font-weight:600}
-footer{background:var(--navy);color:#fff;padding:32px 18px;text-align:center}
-footer img{height:64px;margin:auto auto 10px;background:#fff;border-radius:14px;padding:6px}
-.flinks{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:10px}
-.flinks a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
-@media(max-width:760px){header .logo{height:38px}.page{padding:30px 16px 50px}}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:12px}
+footer .flinks a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+@media(max-width:760px){.page{padding:30px 16px 50px}.prose table{font-size:.9rem}}
 </style></head><body>
-<header><a href="index.html"><img class="logo" src="assets/logo.webp" alt="دوائي" width="560" height="373"></a>
-<div class="pagenav"><a href="about.html">عن دوائي</a><a href="privacy.html">الخصوصية</a><a href="terms.html" aria-current="page">الشروط</a><a href="faq.html">الأسئلة الشائعة</a></div>
-<a class="btn small" href="index.html">الرئيسية</a></header>
+<header><a href="index.html" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
+<a class="btn blue" href="index.html#interest">سجّل اهتمامك</a>
+<button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+<nav id="siteNav" aria-label="أقسام الموقع" hidden><a href="index.html">الرئيسية</a><a href="index.html#plans">الاشتراكات</a><a href="index.html#customers">العملاء</a><a href="index.html#pharmacies">الصيدليات</a><a href="index.html#find">العثور على الدواء</a><a href="index.html#rare">الأدوية النادرة</a><a href="index.html#buy">اشتري</a><a href="index.html#expert">الخبير</a><a href="index.html#interest">سجّل اهتمامك</a><a href="about.html">عن دوائي</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="faq.html">الأسئلة الشائعة</a></nav></header>
 
 <main class="page">
 <h1>الشروط</h1>
@@ -79,4 +77,9 @@ footer img{height:64px;margin:auto auto 10px;background:#fff;border-radius:14px;
 
 <footer><img src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" loading="lazy" decoding="async"><p>دوائي — تذكير بالجرعة وطمأنينة للعيلة، بموافقة صاحب الدوا.</p>
 <div class="flinks"><a href="index.html">الرئيسية</a><a href="about.html">عن دوائي</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="faq.html">الأسئلة الشائعة</a></div></footer>
+<script>
+const navT=document.getElementById('navToggle'),navM=document.getElementById('siteNav');
+navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
+navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
+</script>
 </body></html>

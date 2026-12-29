@@ -84,6 +84,34 @@ nav{order:3;flex:1 1 100%;flex-wrap:wrap;white-space:normal;overflow:visible;jus
 nav a{white-space:nowrap;padding:2px 0}
 header .btn{margin-inline-start:auto}
 }
+
+/* ---- type system: three faces, one variable each ---- */
+:root{--cream:#f7efe2;--font-body:'IBM Plex Sans Arabic',sans-serif;--font-ruqaa:'Aref Ruqaa',serif;--font-thuluth:'AMoshref-Thuluth','Katibeh',serif}
+body,nav a,.btn,.tab,.badge,label,.note,.ok,input,select,textarea,button,footer p,.lead,.hero p{font-family:var(--font-body)}
+h1,h2,h3,h4{font-family:var(--font-thuluth);font-weight:400;line-height:1.35;letter-spacing:0}
+/* ruqaa stays for the opening statement and big phrases only */
+.hero h1,.caption,.key,strong,b{font-family:var(--font-ruqaa)}
+.hero h1{line-height:1.55}
+#plans h2,#plans .card h3{font-family:var(--font-thuluth);line-height:1.2;padding-top:.12em}
+#plans h2{font-size:clamp(2.6rem,6.2vw,4.2rem)}
+#plans .card h3{font-size:2.2rem}
+@media(max-width:760px){#plans h2{font-size:clamp(2.3rem,9vw,3.2rem)}#plans .card h3{font-size:1.85rem}}
+/* ---- each section carries its own colour, edge and rhythm ---- */
+#plans{--tc:var(--green)}#customers{--tc:var(--blue)}#pharmacies{--tc:#fff;background:var(--blue);color:#fff}
+#pharmacies .lead,#pharmacies label{color:#fff}
+#pharmacies input{background:#fff;color:var(--black)}
+#pharmacies h2{color:#fff}
+#find{--tc:var(--blue2)}#rare{--tc:var(--green-dark)}#buy{--tc:var(--navy)}#interest{--tc:var(--green)}
+section{border-top:8px solid var(--tc,transparent);padding-block:60px}
+#plans,#customers,#rare,#buy,#interest{background:var(--cream)}
+#customers .card,#rare .note,#buy .btn.ghost{background:#fffdf9}
+#customers{padding-block:74px}#find{padding-block:80px}#rare{padding-block:56px}#buy{padding-block:74px}
+#plans h2{color:var(--green-dark)}#customers h2{color:var(--blue)}
+#find h2{color:#0b7fb8}#rare h2{color:var(--green-dark)}#buy h2{color:var(--navy)}#interest h2{color:var(--green-dark)}
+#find h2::after,#customers h2::after{background:linear-gradient(90deg,var(--blue) 62%,var(--black) 62%)}
+#find .split,#buy .split{grid-template-columns:1fr;max-width:760px}
+#find .split>div,#buy .split>div{width:100%}
+@media(max-width:760px){section{padding-block:44px}#customers,#find,#buy{padding-block:50px}}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <nav aria-label="أقسام الموقع"><a href="#plans">الاشتراكات</a><a href="#customers">العملاء</a><a href="#pharmacies">الصيدليات</a><a href="#find">العثور على الدواء</a><a href="#rare">الأدوية النادرة</a><a href="#buy">اشتري</a></nav>
@@ -122,7 +150,7 @@ header .btn{margin-inline-start:auto}
 <p class="note">التسجيل ده إبداء اهتمام أثناء البناء، مش تعاقد ولا وعد بطلبات.</p></form>
 <img src="assets/p04.webp" alt="راجل كبير بيقرا علبة الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
 
-<section id="find"><div class="split"><img src="assets/p01.webp" alt="إيدين ماسكة شريط دوا" width="900" height="599" loading="lazy" decoding="async"><div><h2>العثور على الدواء مجاناً</h2><p class="lead">اكتب اسم الدوا وهنساعدك تدور عليه في الصيدليات المسجلة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
+<section id="find"><div class="split"><div><h2>العثور على الدواء مجاناً</h2><p class="lead">اكتب اسم الدوا وهنساعدك تدور عليه في الصيدليات المسجلة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
 <form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label><button class="btn blue" type="submit">دوّر مجاناً</button><div class="ok" id="findOk"></div></form></div></div></section>
 
 <section id="rare"><h2>الأدوية النادرة</h2><p class="lead">بحث أوسع وتواصل مع صيدليات مشتركة للأدوية صعبة التوفر، ضمن اشتراك البرو في مرحلة جاية. من غير سعر محدد ومن غير وعد بالتوفر.</p>
@@ -130,7 +158,7 @@ header .btn{margin-inline-start:auto}
 
 <section id="buy"><div class="split"><div><h2>اشتري من عندنا أو من عند الصيدلية</h2><p class="lead">لما الشبكة تجهز هتختار: تطلب من دوائي أو تتواصل مع الصيدلية القريبة وتشتري منها مباشرة. الشراء والتوصيل لسه مرحلة جاية.</p>
 <button class="btn" type="button" disabled aria-disabled="true">اشتري من عندنا — قريباً</button> <a class="btn ghost" href="#pharmacies">اشتري من الصيدلية</a></div>
-<img src="assets/p02.webp" alt="بابا وماما بيضحكوا ومعاهم الدوا" width="900" height="597" loading="lazy" decoding="async"></div></section>
+</div></section>
 
 <section id="interest"><h2>سجّل اهتمامك</h2><p class="lead">سيب إيميلك ونقولك أول ما النسخة الأولى تجهز. مجاناً ومن غير كارت.</p>
 <form id="interestForm" data-gas="interest" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post" style="max-width:560px"><label>الإيميل<input required type="email" name="email" autocomplete="email"></label><button class="btn" type="submit">سجّل اهتمامك</button><div class="ok" id="interestOk">اتسجل اهتمامك، شكراً لثقتك.</div></form></section>

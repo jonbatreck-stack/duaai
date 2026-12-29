@@ -237,6 +237,9 @@ input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(-
 #buy form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(8,127,121,.07);max-width:760px}
 #buy form h3{font-size:1.6rem;margin:0 0 12px;color:var(--navy)}
 #buy form .note{margin:4px 0 0}
+
+/* rare grew tall: its syringe would sit over the form note on narrow screens — hide it there */
+@media(max-width:760px){#rare .syringe{display:none}}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>

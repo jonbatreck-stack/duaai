@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دوائي — معك في كل خطوة</title><meta name="description" content="دوائي يذكّر بابا وماما بالجرعة ويطمن العيلة بموافقتهم.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Katibeh&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--blue:#0b6fd6;--blue2:#19a7e8;--navy:#073b73;--black:#111318;--green:#15965c;--soft:#eef7ff;--muted:#46536a;--line:#dbe9f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--black);background:linear-gradient(180deg,#fff 0 50%,var(--soft) 50% 100%);line-height:1.8;overflow-x:hidden}
+h1,h2,h3,.ruqaa{font-family:'Aref Ruqaa',serif;line-height:1.5;color:var(--navy)}img{max-width:100%;display:block}a{color:var(--blue)}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--blue);box-shadow:0 6px 18px rgba(7,59,115,.10);display:flex;align-items:center;gap:14px;padding:8px 16px}
+header .logo{height:52px;width:auto;object-fit:contain}nav{display:flex;gap:16px;flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav a{color:var(--black);text-decoration:none;font-weight:600;padding:8px 2px}nav a:hover{color:var(--blue);border-bottom:3px solid var(--green)}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;border-radius:999px;padding:12px 26px;background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(21,150,92,.25)}
+.btn.blue{background:var(--blue)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--blue);box-shadow:none}
+.hero{max-width:1180px;margin:auto;padding:26px 18px 54px;text-align:center}
+.stage{position:relative;height:min(58vh,520px);min-height:340px;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 18px 45px rgba(7,59,115,.14)}
+.scene{position:absolute;inset:0;opacity:0}.scene img{width:100%;height:100%;object-fit:cover}
+.scene1{animation:s1 2.2s ease forwards}.scene2{animation:s2 2.2s ease forwards}.scene3{animation:s3 2.2s ease forwards;background:#fff;display:grid;place-items:center}
+.scene3 img{width:min(620px,88%);height:auto;object-fit:contain}
+@keyframes s1{0%{opacity:0;transform:scale(1.06)}12%,42%{opacity:1}55%,100%{opacity:0}}
+@keyframes s2{0%,45%{opacity:0;transform:scale(1.05)}58%,78%{opacity:1}90%,100%{opacity:0}}
+@keyframes s3{0%,82%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+.caption{position:absolute;inset-inline:0;bottom:0;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;padding:44px 18px 16px;font-weight:700}
+.hero h1{font-size:clamp(2.2rem,7vw,4.4rem);margin:22px 0 4px}.hero p{font-size:1.18rem;color:var(--muted);max-width:720px;margin:0 auto 20px}
+section{max-width:1180px;margin:auto;padding:58px 18px;scroll-margin-top:84px}section h2{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 8px}.lead{color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(7,59,115,.08)}.card.green{border-top-color:var(--green)}.card.dark{border-top-color:var(--black)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.split img{border-radius:24px;height:100%;min-height:300px;object-fit:cover}
+.badge{display:inline-block;background:#e7f7ef;color:#087047;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.9rem}.badge.blue{background:var(--soft);color:var(--navy)}
+.tabs{display:flex;gap:10px;margin:18px 0}.tab{border:2px solid var(--blue);background:#fff;color:var(--navy);border-radius:999px;padding:10px 24px;font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:var(--blue);color:#fff}
+form{display:grid;gap:12px}label{font-weight:600}input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #b9d2ea;border-radius:14px;background:#fff}input:focus,select:focus,textarea:focus{outline:3px solid #bfe3ff;border-color:var(--blue)}
+.note{background:#fff;border-inline-start:6px solid var(--green);border-radius:14px;padding:14px 18px}.ok{display:none;background:#e7f7ef;border-radius:14px;padding:14px 18px;font-weight:700;color:#075c38}
+#pillbox{position:fixed;left:10px;top:110px;z-index:40;width:54px;height:70px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
+#pillbox .box{position:absolute;inset:14px 4px 0;background:linear-gradient(160deg,var(--blue2),var(--navy));border-radius:8px 8px 12px 12px;color:#fff;display:grid;place-items:center;font-family:'Aref Ruqaa';font-size:1.15rem}
+#pillbox .lid{position:absolute;top:4px;left:0;right:0;height:16px;background:var(--green);border-radius:8px;transform:rotate(-7deg)}
+.pill{position:fixed;z-index:39;width:18px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--green) 50%,#fff 50%);border:1px solid #9fc9e8;pointer-events:none;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(46vh) rotate(300deg);opacity:0}}
+footer{background:var(--navy);color:#fff;padding:36px 18px;text-align:center}footer img{height:76px;margin:auto;background:#fff;border-radius:16px;padding:6px}
+@media(max-width:760px){.split{grid-template-columns:1fr}header .logo{height:42px}header .btn{padding:8px 14px}.stage{min-height:300px;height:48vh}#pillbox{left:4px;top:96px;transform:scale(.78);transform-origin:top left}section{padding:42px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene1,.scene2{display:none}.scene3{opacity:1}#pillbox{display:none}}
+
+/* v14: Ruqaa everywhere it matters + measured black/green accents (5-10% each) */
+:root{--black:#0d0f12;--green:#0f8a4d;--green-dark:#075c38}
+h1,h2,h3,h4,.ruqaa,nav a,.btn,.tab,.badge,.caption,label,.note,.ok,.card h3,footer p{font-family:'Aref Ruqaa',serif}
+nav a{font-size:1.22rem;line-height:1.4;color:var(--black)}
+.btn{font-size:1.35rem;line-height:1.35;padding:10px 30px 14px}
+.tab{font-size:1.3rem;line-height:1.35;padding:8px 28px 12px}
+.badge{font-size:1.05rem;line-height:1.4}
+.caption{font-size:1.45rem;line-height:1.5}
+label{font-size:1.2rem;color:var(--black)}
+.hero p .key,.lead .key{font-family:'Aref Ruqaa',serif;font-size:1.25em;color:var(--green-dark)}
+section h2{position:relative;padding-bottom:10px}
+section h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:92px;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--green) 62%,var(--black) 62%)}
+header{border-bottom:4px solid var(--black);box-shadow:0 3px 0 var(--green)}
+.card{border-top-width:8px}
+.card:nth-child(2){border-top-color:var(--black)}
+.card:nth-child(3){border-top-color:var(--green)}
+.note{border-inline-start-color:var(--black);background:#f2fbf6;font-size:1.15rem;line-height:1.7}
+.ok{font-size:1.15rem}
+input,select,textarea{border-color:#9db8d2}
+input:focus,select:focus,textarea:focus{outline-color:#bfe9d2;border-color:var(--green)}
+footer{border-top:6px solid var(--green)}
+#pillbox .lid{background:var(--black)}
+.pill{background:linear-gradient(90deg,var(--black) 50%,var(--green) 50%)}
+@media(max-width:760px){nav a{font-size:1.08rem}.btn{font-size:1.2rem;padding:8px 20px 11px}header .btn{white-space:nowrap}.caption{font-size:1.2rem}section h2::after{width:72px}}
+
+/* v15: Ruqaa taken from the live v3-ruqaa identity — Aref Ruqaa (400/700) */
+:root{--font-ruqaa:'Aref Ruqaa',serif;--font-body:'IBM Plex Sans Arabic',sans-serif}
+body{font-family:var(--font-body)}
+h1,h2,h3,h4,.ruqaa,nav a,.btn,.tab,.badge,.caption,label,.note,.ok,.card h3,footer p,strong,b,.key{font-family:var(--font-ruqaa)}
+h1,h2{font-weight:700;line-height:1.65}
+h3,h4,.btn,.tab,nav a{font-weight:700}
+.badge,label,.caption,.note,.ok,strong,b,.key{font-weight:400}
+.btn,.tab{letter-spacing:0}
+
+/* thuluth on the plans headings only (temporary face: Katibeh) — swap the variable when the OFL thuluth file lands */
+header{background:#fff;box-shadow:0 6px 18px rgba(7,59,115,.10)}
+@font-face{font-family:'AMoshref-Thuluth';src:url('../../v3-ruqaa/assets/thuluth.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+:root{--font-thuluth:'AMoshref-Thuluth','Katibeh',serif}
+#plans h2,#plans .card h3{font-family:var(--font-thuluth);font-weight:400;line-height:1.2;padding-top:.15em}
+#plans h2{font-size:clamp(2.9rem,7vw,4.6rem)}
+#plans .card h3{font-size:2.35rem}
+@media(max-width:760px){#plans .card h3{font-size:1.9rem}#plans h2{font-size:clamp(2.4rem,9vw,3.2rem)}section{scroll-margin-top:128px}#pillbox{display:none}}
+/* nav wraps on narrow screens instead of scrolling or clipping */
+@media(max-width:760px){
+header{flex-wrap:wrap;row-gap:2px;padding:8px 12px}
+nav{order:3;flex:1 1 100%;flex-wrap:wrap;white-space:normal;overflow:visible;justify-content:center;gap:0 16px}
+nav a{white-space:nowrap;padding:2px 0}
+header .btn{margin-inline-start:auto}
+}
+
+/* ---- type system: three faces, one variable each ---- */
+:root{--cream:#f7efe2;--font-body:'IBM Plex Sans Arabic',sans-serif;--font-ruqaa:'Aref Ruqaa',serif;--font-thuluth:'AMoshref-Thuluth','Katibeh',serif}
+body,nav a,.btn,.tab,.badge,label,.note,.ok,input,select,textarea,button,footer p,.lead,.hero p{font-family:var(--font-body)}
+h1,h2,h3,h4{font-family:var(--font-thuluth);font-weight:400;line-height:1.35;letter-spacing:0}
+/* ruqaa stays for the opening statement and big phrases only */
+.hero h1,.caption,.key,strong,b{font-family:var(--font-ruqaa)}
+.hero h1{line-height:1.55}
+#plans h2,#plans .card h3{font-family:var(--font-thuluth);line-height:1.2;padding-top:.12em}
+#plans h2{font-size:clamp(2.6rem,6.2vw,4.2rem)}
+#plans .card h3{font-size:2.2rem}
+@media(max-width:760px){#plans h2{font-size:clamp(2.3rem,9vw,3.2rem)}#plans .card h3{font-size:1.85rem}}
+/* ---- each section carries its own colour, edge and rhythm ---- */
+#plans{--tc:var(--green)}#customers{--tc:var(--blue)}#pharmacies{--tc:var(--blue);background:var(--cream)}
+
+
+#pharmacies h2{color:#fff;display:inline-block;background:var(--blue);padding:.1em .55em .2em;border-radius:16px}
+#pharmacies h2::after{display:none}
+#pharmacies form{background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(7,59,115,.08)}
+#pharmacies .note{background:#f2fbf6}
+#find{--tc:var(--blue2);background:var(--soft)}#rare{--tc:var(--green-dark)}#buy{--tc:var(--navy)}#interest{--tc:var(--green)}
+section{border-top:8px solid var(--tc,transparent);padding-block:60px}
+#plans,#customers,#rare,#buy,#interest{background:var(--cream)}
+#customers .card,#rare .note,#buy .btn.ghost{background:#fffdf9}
+#customers{padding-block:74px}#find{padding-block:80px}#rare{padding-block:56px}#buy{padding-block:74px}
+#plans h2{color:var(--green-dark)}#customers h2{color:#fff;display:inline-block;background:var(--blue);padding:.1em .55em .2em;border-radius:16px}
+#customers h2::after{display:none}
+#find h2{color:#0b7fb8}#rare h2{color:var(--green-dark)}#buy h2{color:var(--navy)}#interest h2{color:var(--green-dark)}
+#find h2::after,#customers h2::after{background:linear-gradient(90deg,var(--blue) 62%,var(--black) 62%)}
+#find .split,#buy .split{grid-template-columns:1fr;max-width:760px}
+#find .split>div,#buy .split>div{width:100%}
+@media(max-width:760px){section{padding-block:44px}#customers,#find,#buy{padding-block:50px}}
+
+/* ---- header: hamburger + dropdown (mobile and desktop) ---- */
+header{position:sticky;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:2px solid var(--blue);border-radius:12px;background:#fff;cursor:pointer;margin-inline-start:auto}
+.nav-toggle span{display:block;height:3px;border-radius:2px;background:var(--navy);transition:transform .2s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+header nav{position:absolute;top:100%;inset-inline:0;display:flex;flex-direction:column;gap:0;padding:8px 14px 12px;background:#fff;border-bottom:4px solid var(--black);box-shadow:0 16px 32px rgba(7,59,115,.16);max-height:76vh;overflow:auto;z-index:60;white-space:normal}
+header nav[hidden]{display:none}
+header nav a{font-family:var(--font-body);font-size:1.05rem;font-weight:600;color:var(--navy);padding:13px 6px;border-bottom:1px solid var(--line)}
+header nav a:last-child{color:var(--green-dark);font-weight:700;border-bottom:0}
+header nav a:hover{color:var(--blue);border-bottom-color:var(--line)}
+/* ---- one line saying what Dawaey is ---- */
+.hero p.what{font-size:1.02rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;display:inline-block;margin:0 auto 18px}
+/* ---- status tokens (defined, not used beyond the one example) ---- */
+:root{--status-available:#16845B;--status-pending:#D69A25;--status-out:#C94B50;--status-stale:#718096}
+.status-demo{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;color:var(--muted);margin:0 0 10px}
+.status-demo .dot{width:10px;height:10px;border-radius:50%;background:var(--status-available);flex:none}
+
+/* ---- decorative syringe: 3 sections only, desktop margin, never over content ---- */
+section{position:relative;overflow:hidden}
+.syringe{position:absolute;inset-inline-end:6px;bottom:10px;height:118px;width:auto;opacity:.16;color:var(--navy);pointer-events:none;transform-origin:50% 50%;will-change:transform}
+@media(max-width:760px){.syringe{height:86px;bottom:6px;inset-inline-end:4px;opacity:.13}}
+</style></head><body>
+<header><a href="#top" aria-label="دوائي"><img class="logo" src="../../v3-ruqaa/assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
+<a class="btn blue" href="#interest">سجّل اهتمامك</a>
+<button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+<nav id="siteNav" aria-label="أقسام الموقع" hidden><a href="#plans">الاشتراكات</a><a href="#customers">العملاء</a><a href="#pharmacies">الصيدليات</a><a href="#find">العثور على الدواء</a><a href="#rare">الأدوية النادرة</a><a href="#buy">اشتري</a><a href="#interest">سجّل اهتمامك</a></nav></header>
+
+<main id="top"><div class="hero">
+<div class="stage" aria-label="حركة افتتاحية: إيد بتدي دواء لست كبيرة، ثم شخص مبتسم، ثم لوجو دوائي">
+<div class="scene scene1"><img src="../../v3-ruqaa/assets/p01.webp" alt="إيدين ست كبيرة ماسكة شريط دوا" width="900" height="599" decoding="async"></div>
+<div class="scene scene2"><img src="../../v3-ruqaa/assets/p02.webp" alt="راجل وست كبار بيضحكوا ومعاهم الدوا" width="900" height="597" decoding="async"></div>
+<div class="scene scene3"><img src="../../v3-ruqaa/assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></div>
+<div class="caption">إيد بتطمن إيد… ودوائي معك في كل خطوة</div></div>
+<h1>معك.. في كل خطوة</h1><p>دوائي يذكّر بابا وماما بالجرعة بخط كبير وصوت واضح، ويطمنك لو فاتت، <span class="key">بموافقتهم</span> ومن غير ما حد يحس إنه تحت المراقبة.</p>
+<p class="what">تنظيم الدوا، والبحث عن أي دوا، وصيدليات مشاركة — في مكان واحد.</p>
+<a class="btn" href="#interest">ابدأ الآن</a> <button class="btn ghost" id="replay" type="button">عيد الحركة</button>
+</div>
+
+<section id="plans"><h2>الاشتراكات</h2><p class="lead">ابدأ <span class="key">مجاناً</span>، واختار اللي يناسب عيلتك. الأسعار النهائية هتتعلن قبل الإطلاق، مفيش أرقام مخترعة.</p>
+<div class="grid"><article class="card green"><span class="badge">متاح للتجربة</span><h3>المجاني</h3><p>تذكير بالجرعة، تسجيل «خدت الدوا»، وتنبيه قبل ما الدوا يخلص.</p></article>
+<article class="card"><span class="badge blue">قيد البناء</span><h3>العائلي</h3><p>متابعة أكتر من شخص وإشعارات للعيلة بموافقة صاحب الدوا.</p></article>
+<article class="card dark"><span class="badge blue">مرحلة جاية</span><h3>البرو</h3><p>بحث الأدوية النادرة وخدمات إضافية للصيدليات المشتركة، من غير سعر محدد دلوقتي.</p></article></div></section>
+
+<section id="customers"><div class="split"><div><h2>العملاء</h2><p class="lead">دوائي معمول لطرفين: اللي بياخد الدوا، واللي بيطمن عليه.</p>
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-panel="patient">المريض</button><button class="tab" role="tab" aria-selected="false" data-panel="follower">المتابع</button></div>
+<div id="patient"><h3 class="ruqaa">للمريض</h3><p>تذكير واضح في معاده، زرار واحد كبير «خدت الدوا»، وتراجع لو سجلت بالغلط. الزرار بيسجل إقرارك، مش بيعرف لوحده إنك خدت الدوا فعلاً.</p></div>
+<div id="follower" hidden><h3 class="ruqaa">للمتابع</h3><p>تعرف إن الجرعة اتسجلت، ويجيلك تنبيه لو فاتت بعد مهلة، كله بموافقة بابا أو ماما وبصلاحيات واضحة يقدروا يوقفوها.</p></div></div>
+<img src="../../v3-ruqaa/assets/p03.webp" alt="بنت بتدي مامتها قرص الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
+
+<section id="pharmacies"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الصيدليات</h2><p class="lead">شبكة صيدليات بتتبني دلوقتي. لو صيدليتك عاوزة تسجل معانا، ده <span class="key">قسم التسجيل الداخلي</span> للصيدليات.</p>
+<div class="split"><form id="pharmacyForm" data-gas="pharmacy" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><h3 class="ruqaa">تسجيل صيدلية معانا</h3>
+<label>اسم الصيدلية<input required name="pharmacy" autocomplete="organization"></label>
+<label>اسم المسؤول<input required name="owner" autocomplete="name"></label>
+<label>رقم الموبايل<input required name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+<label>المحافظة<input required name="gov"></label>
+<label>العنوان<input required name="address"></label>
+<label>رقم الترخيص إن وجد<input name="license"></label>
+<button class="btn" type="submit">سجّل صيدليتي</button><div class="ok" id="pharmacyOk">وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.</div>
+<p class="note">التسجيل ده إبداء اهتمام أثناء البناء، مش تعاقد ولا وعد بطلبات.</p></form>
+<img src="../../v3-ruqaa/assets/p04.webp" alt="راجل كبير بيقرا علبة الدوا" width="900" height="600" loading="lazy" decoding="async"></div></section>
+
+<section id="find"><div class="split"><div><h2>العثور على الدواء مجاناً</h2><p class="lead">اكتب اسم الدوا وهنساعدك تدور عليه في الصيدليات المسجلة. الخدمة قيد البناء، ومش بندّعي توفر أو سعر دلوقتي.</p>
+<p class="status-demo"><span class="dot"></span> متوفر — مثال لشكل الحالة لما البحث يشتغل</p>
+<form id="findForm" data-gas="find" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post"><label>اسم الدواء<input required name="medicine" placeholder="مثال: كونكور ٥ مجم"></label><button class="btn blue" type="submit">دوّر مجاناً</button><div class="ok" id="findOk"></div></form></div></div></section>
+
+<section id="rare"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><h2>الأدوية النادرة</h2><p class="lead">بحث أوسع وتواصل مع صيدليات مشتركة للأدوية صعبة التوفر، ضمن اشتراك البرو في مرحلة جاية. من غير سعر محدد ومن غير وعد بالتوفر.</p>
+<div class="note">لو الدوا ناقص وضروري، اسأل الطبيب أو الصيدلي عن بديل آمن، ودوائي مش بيغيّر دوا ولا جرعة.</div></section>
+
+<section id="buy"><svg class="syringe" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="34" width="104" height="34" rx="6"/><path d="M150 51h26"/><path d="M176 51h14"/><path d="M46 51H22"/><rect x="10" y="38" width="14" height="26" rx="4"/><path d="M64 34v-8h20v8"/><path d="M118 40v22M132 40v22M74 40v22M88 40v22"/><path d="M22 44v14"/></g></svg><div class="split"><div><h2>اشتري من عندنا أو من عند الصيدلية</h2><p class="lead">لما الشبكة تجهز هتختار: تطلب من دوائي أو تتواصل مع الصيدلية القريبة وتشتري منها مباشرة. الشراء والتوصيل لسه مرحلة جاية.</p>
+<button class="btn" type="button" disabled aria-disabled="true">اشتري من عندنا — قريباً</button> <a class="btn ghost" href="#pharmacies">اشتري من الصيدلية</a></div>
+</div></section>
+
+<section id="interest"><h2>سجّل اهتمامك</h2><p class="lead">سيب إيميلك ونقولك أول ما النسخة الأولى تجهز. مجاناً ومن غير كارت.</p>
+<form id="interestForm" data-gas="interest" action="https://script.google.com/macros/s/AKfycbwslFdIYp2Mk7J3uBFhErcJsLqFaM0MEgcHEh-1dA4IuC4fOIqiRd3uKJ-7QUpLevLX/exec" method="post" style="max-width:560px"><label>الإيميل<input required type="email" name="email" autocomplete="email"></label><button class="btn" type="submit">سجّل اهتمامك</button><div class="ok" id="interestOk">اتسجل اهتمامك، شكراً لثقتك.</div></form></section>
+</main>
+<div id="pillbox" aria-hidden="true"><div class="lid"></div><div class="box">دوائي</div></div>
+<footer><img src="../../v3-ruqaa/assets/logo.webp" alt="لوجو دوائي" width="560" height="373" loading="lazy" decoding="async"><p>دوائي — تذكير بالجرعة وطمأنينة للعيلة، بموافقة صاحب الدوا.</p></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#replay').addEventListener('click',()=>{const st=$('.stage');const c=st.cloneNode(true);st.replaceWith(c);});
+/* syringe: v18-style spin — faster with scroll, settles back to a slow idle turn */
+const syrAll=[...document.querySelectorAll('.syringe')];
+if(syrAll.length){
+ const reduceM=matchMedia('(prefers-reduced-motion: reduce)');
+ let rot=0,speed=0.35,lastY=scrollY,lastT=performance.now(),raf=null;
+ const tick=t=>{const dt=Math.max(16,t-lastT);lastT=t;
+  speed=Math.min(28,speed+((scrollY-lastY)/dt)*7);lastY=scrollY;
+  speed+= (0.35-speed)*0.06;
+  rot+=speed;
+  for(const el of syrAll){el.style.transform='rotate('+rot.toFixed(1)+'deg)';}
+  raf=requestAnimationFrame(tick);};
+ if(!reduceM.matches){raf=requestAnimationFrame(tick);}
+ addEventListener('scroll',()=>{if(reduceM.matches)return;lastY=scrollY;},{passive:true});
+}
+const navT=$('#navToggle'),navM=$('#siteNav');
+navT.addEventListener('click',()=>{const closed=navM.hasAttribute('hidden');if(closed){navM.removeAttribute('hidden');navT.setAttribute('aria-expanded','true');}else{navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
+navM.addEventListener('click',e=>{if(e.target.closest('a')){navM.setAttribute('hidden','');navT.setAttribute('aria-expanded','false');}});
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#patient').hidden=t.dataset.panel!=='patient';$('#follower').hidden=t.dataset.panel!=='follower';}));
+const MSG={pharmacy:'وصل تسجيل صيدليتك، وهنراجع ونكلمك قبل الإطلاق.',interest:'اتسجل اهتمامك، شكراً لثقتك.',find:'وصلنا طلبك. هنبلغك أول ما البحث يشتغل.'};
+$$('form[data-gas]').forEach(f=>{f.addEventListener('submit',async e=>{e.preventDefault();const o=f.querySelector('.ok');const kind=f.dataset.gas;const d=new FormData(f);d.append('kind',kind);if(o){o.style.display='block';o.textContent='بنبعت…';}try{await fetch(f.action,{method:'POST',body:d,mode:'no-cors'});if(o)o.textContent=MSG[kind]||'وصلنا.';f.reset();}catch(_){if(o)o.textContent='ماحصلش الإرسال. جرّب تاني بعد شوية.';}});});
+let last=0;addEventListener('scroll',()=>{const now=Date.now();if(innerWidth<760||now-last<420||matchMedia('(prefers-reduced-motion: reduce)').matches)return;last=now;const p=document.createElement('span');p.className='pill';p.style.left=(22+Math.random()*18)+'px';p.style.top='178px';document.body.appendChild(p);setTimeout(()=>p.remove(),1600);},{passive:true});
+</script></body></html>

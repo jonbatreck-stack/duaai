@@ -140,6 +140,25 @@ header nav a:hover{color:var(--blue);border-bottom-color:var(--line)}
 section{position:relative;overflow:hidden}
 .syringe{position:absolute;inset-inline-end:6px;bottom:10px;height:118px;width:auto;opacity:.16;color:var(--navy);pointer-events:none;transform-origin:50% 50%;will-change:transform}
 @media(max-width:760px){.syringe{height:86px;bottom:6px;inset-inline-end:4px;opacity:.13}}
+
+:root{--blue:#087F79;--blue2:#13A89E;--green:#0E7C74;--green-dark:#0A5F5A;--navy:#0C4F4B;--black:#263B43;--cream:#E8F5F2;--soft:#E8F5F2;--line:#cfe6e1;--muted:#4a5f66;--mint:#BCE9DF}
+body{background:#F3F6F8}
+header{background:#fff;border-bottom:3px solid var(--blue);box-shadow:0 6px 18px rgba(12,79,75,.10)}
+.btn{background:var(--blue);box-shadow:0 8px 20px rgba(8,127,121,.22)}
+.btn.blue{background:var(--blue)}
+.btn.ghost{color:var(--navy);border-color:var(--blue);background:#fff}
+.tab[aria-selected=true]{background:var(--blue)}
+.badge{background:var(--mint);color:#0A5F5A}
+.badge.blue{background:var(--mint);color:var(--navy)}
+.card{border-top-color:var(--blue);border-color:var(--line)}
+.card.green{border-top-color:var(--blue2)}
+.card.dark{border-top-color:var(--navy)}
+section h2::after{background:linear-gradient(90deg,var(--blue2) 62%,var(--navy) 62%)}
+#pharmacies h2,#customers h2{background:var(--blue)}
+footer{background:var(--navy);border-top-color:var(--blue2)}
+.note{background:#f2fbf8;border-inline-start-color:var(--blue2)}
+.ok{background:#e4f6f1;color:#0A5F5A}
+input:focus,select:focus,textarea:focus{outline-color:#bfe9e2;border-color:var(--blue)}
 </style></head><body>
 <header><a href="#top" aria-label="دوائي"><img class="logo" src="assets/logo.webp" alt="لوجو دوائي" width="560" height="373" decoding="async"></a>
 <a class="btn blue" href="#interest">سجّل اهتمامك</a>
